@@ -73,12 +73,16 @@ fun suggestsPhase2(date: LocalDate, programmes: List<Programme>): Boolean {
         programme.unpausedDays(programme.start, date) > PHASE_DAYS
 }
 
-/** What is wrong with the dates of [programme], or null. [earlier] are the programmes before it. */
-fun dateProblem(programme: Programme, earlier: List<Programme>, today: LocalDate): DateProblem? {
+/** What is wrong with the dates of [programme], or null. It must stay in its place among [programmes]; a new one comes last. */
+fun dateProblem(programme: Programme, programmes: List<Programme>, today: LocalDate): DateProblem? {
+    val stored = programmes.find { it.id == programme.id }
+    val others = programmes.filter { it.id != programme.id }
+    val (earlier, later) = others.partition { stored == null || it.start < stored.start }
     val pause = programme.pause
     val resumed = pause?.resumed
     return when {
         earlier.any { it.start >= programme.start } -> DateProblem.StartNotAfterPreviousProgramme
+        later.any { it.start <= programme.start } -> DateProblem.StartNotBeforeNextProgramme
         programme.phase2Start != null && programme.phase2Start < programme.start -> DateProblem.Phase2BeforeStart
         pause == null -> null
         pause.start < programme.start -> DateProblem.PauseBeforeStart
@@ -90,7 +94,9 @@ fun dateProblem(programme: Programme, earlier: List<Programme>, today: LocalDate
 }
 
 /** The programme that [today] belongs to, or the first one when none has started. */
-fun currentProgramme(programmes: List<Programme>, today: LocalDate): Programme? = programmes.lastOrNull()
+fun currentProgramme(programmes: List<Programme>, today: LocalDate): Programme? =
+    programmes.filter { it.start <= today }.maxByOrNull { it.start } ?: programmes.minByOrNull { it.start }
 
 /** A programme scheduled to follow the current one. */
-fun scheduledProgramme(programmes: List<Programme>, today: LocalDate): Programme? = null
+fun scheduledProgramme(programmes: List<Programme>, today: LocalDate): Programme? =
+    programmes.filter { it.start > today && it != currentProgramme(programmes, today) }.minByOrNull { it.start }

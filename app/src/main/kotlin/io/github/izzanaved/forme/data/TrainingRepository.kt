@@ -11,10 +11,12 @@ import io.github.izzanaved.forme.domain.Planned
 import io.github.izzanaved.forme.domain.Programme
 import io.github.izzanaved.forme.domain.Session
 import io.github.izzanaved.forme.domain.SessionStatus
+import io.github.izzanaved.forme.domain.currentProgramme
 import io.github.izzanaved.forme.domain.dateProblem
 import io.github.izzanaved.forme.domain.finishedStatus
 import io.github.izzanaved.forme.domain.positionOn
 import io.github.izzanaved.forme.domain.prescribe
+import io.github.izzanaved.forme.domain.scheduledProgramme
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -37,11 +39,12 @@ class TrainingRepository(private val db: FormeDatabase, private val today: () ->
         dateProblem(programme, storedProgrammes(), today()) ?: null.also { dao.insert(programme.toRow()) }
     }
 
-    /** Saves changed dates of the current programme. Returns what is wrong, or null when saved. */
+    /** Saves changed dates of the current or the scheduled programme. Returns what is wrong, or null when saved. */
     suspend fun edit(programme: Programme): DateProblem? = db.withWriteTransaction {
         val stored = storedProgrammes()
-        require(programme.id == stored.lastOrNull()?.id) { "Only the current programme can be edited" }
-        dateProblem(programme, stored.dropLast(1), today()) ?: null.also { dao.update(programme.toRow()) }
+        val editable = listOfNotNull(currentProgramme(stored, today()), scheduledProgramme(stored, today()))
+        require(editable.any { it.id == programme.id }) { "Earlier programmes can't be edited" }
+        dateProblem(programme, stored, today()) ?: null.also { dao.update(programme.toRow()) }
     }
 
     /** Opens the session for [date]. If there is none, creates it with the plan for that date, which then never changes. */
@@ -59,7 +62,8 @@ class TrainingRepository(private val db: FormeDatabase, private val today: () ->
 
     /** Reopens a finished session. One that was only marked complete, with nothing logged, is removed. */
     suspend fun undoFinish(sessionId: Long) = db.withWriteTransaction {
-        val session = stored(sessionId)
+        // A second tap can arrive after the first one removed the session.
+        val session = dao.session(sessionId)?.toSession() ?: return@withWriteTransaction
         val nothingLogged = session.entries.all { it.state == ExerciseState.NotDone && it.weightKg == null }
         if (session.selfReported && nothingLogged) {
             dao.deleteSession(sessionId)
@@ -68,7 +72,9 @@ class TrainingRepository(private val db: FormeDatabase, private val today: () ->
         }
     }
 
-    suspend fun setState(sessionId: Long, exerciseId: String, state: ExerciseState) = db.withWriteTransaction {
+    suspend fun setState(sessionId: Long, exerciseId: String, state: ExerciseState) = db.withWriteTransaction { changeState(sessionId, exerciseId, state) }
+
+    private suspend fun changeState(sessionId: Long, exerciseId: String, state: ExerciseState) {
         require(dao.setState(sessionId, exerciseId, state) == 1) { "$exerciseId is not in session $sessionId" }
         val session = stored(sessionId)
         val status = finishedStatus(session.entries)
@@ -80,23 +86,33 @@ class TrainingRepository(private val db: FormeDatabase, private val today: () ->
     }
 
     /** Null clears the weight. */
-    suspend fun setWeight(sessionId: Long, exerciseId: String, weightKg: Double?) {
+    suspend fun setWeight(sessionId: Long, exerciseId: String, weightKg: Double?) = changeWeight(sessionId, exerciseId, weightKg)
+
+    private suspend fun changeWeight(sessionId: Long, exerciseId: String, weightKg: Double?) {
         require(weightKg == null || weightKg > 0 && weightKg <= MAX_WEIGHT_KG) { "Not a possible weight: $weightKg" }
         require(Catalogue.exercise(exerciseId).load != Load.None) { "$exerciseId has no weight" }
         require(dao.setWeight(sessionId, exerciseId, weightKg) == 1) { "$exerciseId is not in session $sessionId" }
     }
 
     /** Ticks an exercise and saves its weight together, or neither. */
-    suspend fun complete(sessionId: Long, exerciseId: String, weightKg: Double?) {
-        setWeight(sessionId, exerciseId, weightKg)
-        setState(sessionId, exerciseId, ExerciseState.Done)
+    suspend fun complete(sessionId: Long, exerciseId: String, weightKg: Double?) = db.withWriteTransaction {
+        changeWeight(sessionId, exerciseId, weightKg)
+        changeState(sessionId, exerciseId, ExerciseState.Done)
     }
 
     /** Removes an unfinished session in which nothing was done. */
-    suspend fun discard(sessionId: Long): Unit = TODO()
+    suspend fun discard(sessionId: Long) = db.withWriteTransaction {
+        val session = dao.session(sessionId)?.toSession() ?: return@withWriteTransaction
+        require(session.status == SessionStatus.InProgress && session.entries.none { it.state == ExerciseState.Done }) { "This session has logs" }
+        dao.deleteSession(sessionId)
+    }
 
     /** Removes a programme that has not started yet. */
-    suspend fun cancelScheduled(programmeId: Long): Unit = TODO()
+    suspend fun cancelScheduled(programmeId: Long) = db.withWriteTransaction {
+        val programme = storedProgrammes().find { it.id == programmeId } ?: return@withWriteTransaction
+        require(programme.start > today()) { "This programme has started" }
+        dao.deleteProgramme(programmeId)
+    }
 
     /** Does nothing when no exercise was done. */
     suspend fun finish(sessionId: Long) = db.withWriteTransaction {

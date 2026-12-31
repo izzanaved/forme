@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +45,7 @@ import io.github.izzanaved.forme.domain.SessionStatus
 import io.github.izzanaved.forme.domain.positionOn
 import io.github.izzanaved.forme.domain.prescribe
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 /** The logged entries, or the plan for [date] when the workout has not been started. */
 fun Training.entries(workoutId: String, date: LocalDate): List<Entry> =
@@ -78,6 +81,11 @@ fun WorkoutScreen(training: Training, workoutId: String, date: LocalDate, model:
     val done = entries.count { it.state == ExerciseState.Done }
     var finishing by rememberSaveable { mutableStateOf(false) }
     var marking by rememberSaveable { mutableStateOf(false) }
+    var discarding by rememberSaveable { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    fun leaveAfter(save: suspend () -> Boolean) {
+        scope.launch { if (save()) onBack() }
+    }
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
@@ -119,12 +127,21 @@ fun WorkoutScreen(training: Training, workoutId: String, date: LocalDate, model:
                 session.status != SessionStatus.InProgress ->
                     PlainButton(if (session.status == SessionStatus.Complete) "Undo completion" else "Reopen workout") { model.undoFinish(session) }
                 else -> {
+                    if (upNext < 0 && done == 0) {
+                        Text("You skipped every exercise. Tap one to do it after all, or discard this workout.", color = Palette.Mute)
+                    }
                     if (upNext >= 0) {
                         PrimaryButton("Continue: ${Catalogue.exercise(entries[upNext].planned.exerciseId).name}") { onExercise(upNext) }
-                        if (done > 0) PlainButton("Finish workout") { finishing = true } else PlainButton("Mark as done") { marking = true }
+                        if (done > 0) PlainButton("Finish workout") { finishing = true }
                     } else if (done > 0) {
                         PrimaryButton("Finish workout") {
-                            if (done == entries.size) { model.finish(session); onBack() } else finishing = true
+                            if (done == entries.size) leaveAfter { model.finish(session) } else finishing = true
+                        }
+                    }
+                    if (done == 0) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PlainButton("Mark as done") { marking = true }
+                            PlainButton("Discard workout") { discarding = true }
                         }
                     }
                 }
@@ -133,8 +150,12 @@ fun WorkoutScreen(training: Training, workoutId: String, date: LocalDate, model:
     }
     if (finishing && session != null) {
         ConfirmDialog("Finish with $done of ${entries.size} done?", "It’s saved as partly done. You can still change it later.", "Finish", { finishing = false }) {
-            model.finish(session)
-            onBack()
+            leaveAfter { model.finish(session) }
+        }
+    }
+    if (discarding && session != null) {
+        ConfirmDialog("Discard this workout?", "Nothing in it is ticked. Skips and weights you entered are removed.", "Yes, discard it", { discarding = false }) {
+            leaveAfter { model.discard(session) }
         }
     }
     if (marking) MarkDoneDialog(workout, date, { marking = false }) { model.markComplete(date, workoutId) }

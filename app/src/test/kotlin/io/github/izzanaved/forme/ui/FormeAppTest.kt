@@ -101,6 +101,7 @@ class FormeAppTest {
     private fun gone(text: String) = wait("no $text") { !exists(hasText(text)) }
     private fun tap(matcher: SemanticsMatcher) {
         wait(matcher.description) { exists(matcher and hasClickAction()) }
+        compose.mainClock.advanceTimeBy(500) // People don't tap within milliseconds. Fast taps have their own test.
         val node = compose.onAllNodes(matcher and hasClickAction()).onFirst()
         runCatching { node.performScrollTo() }
         node.performClick()

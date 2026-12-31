@@ -1,0 +1,53 @@
+# An app update, a killed process and a force-stop on an emulator. See scripts/device-check.py.
+name: Device
+on:
+  push:
+    branches: [main, device-check]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: device-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # The first version that could log workouts. Its data must survive every update.
+  FIRST_VERSION: 55d87310e2b2ee8a9f2f22ff6f05e5553cb04281
+  IMAGE: system-images;android-34;google_apis;x86_64
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ env.FIRST_VERSION }}
+          path: first
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Build both versions
+        run: |
+          (cd first && ./gradlew assembleDebug)
+          ./gradlew assembleDebug
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep SHA-256
+      - name: Start an emulator
+        run: |
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          (yes || true) | "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
+          echo no | "$tools/avdmanager" create avd -n check -k "$IMAGE" -d pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          timeout 300 "$ANDROID_HOME/platform-tools/adb" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+      - run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 scripts/device-check.py first/app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/app-debug.apk
+      - if: failure()
+        run: tail -50 emulator.log

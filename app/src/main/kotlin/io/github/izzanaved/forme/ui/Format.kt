@@ -14,6 +14,9 @@ private val long = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)
 private val short = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
 
 fun longDate(date: LocalDate): String = long.format(date)
+private val day = DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH)
+
+fun dayAndMonth(date: LocalDate): String = day.format(date)
 fun shortDate(date: LocalDate): String = short.format(date)
 
 val ProgrammeState.title: String

@@ -93,8 +93,8 @@ fun PlainButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit
 }
 
 @Composable
-fun RoundIcon(icon: ImageVector, name: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    IconButton(onClick, modifier.size(48.dp)) { Icon(icon, name) }
+fun RoundIcon(icon: ImageVector, name: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) =
+    IconButton(onClick, modifier.size(48.dp), enabled) { Icon(icon, name) }
 
 @Composable
 fun Card(colour: Color, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {

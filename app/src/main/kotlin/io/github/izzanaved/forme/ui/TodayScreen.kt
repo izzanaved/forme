@@ -30,12 +30,14 @@ import io.github.izzanaved.forme.domain.Programme
 import io.github.izzanaved.forme.domain.ProgrammeState
 import io.github.izzanaved.forme.domain.Session
 import io.github.izzanaved.forme.domain.SessionStatus
+import io.github.izzanaved.forme.domain.WeekLine
 import io.github.izzanaved.forme.domain.Workout
 import io.github.izzanaved.forme.domain.dateProblem
 import io.github.izzanaved.forme.domain.dayMark
 import io.github.izzanaved.forme.domain.nextWorkout
 import io.github.izzanaved.forme.domain.positionOn
 import io.github.izzanaved.forme.domain.suggestsPhase2
+import io.github.izzanaved.forme.domain.weekLines
 import io.github.izzanaved.forme.domain.weekStart
 import io.github.izzanaved.forme.domain.weekSummary
 import io.github.izzanaved.forme.motion.Motion
@@ -70,13 +72,23 @@ fun TodayScreen(
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Header(if (date == today) "Today" else longDate(date), phaseLine(date, programmes))
             LimitTextSize(1.3f) {
-                Row(Modifier.fillMaxWidth().padding(8.dp, 14.dp, 8.dp, 0.dp)) {
+                val start = weekStart(date)
+                Row(Modifier.fillMaxWidth().padding(8.dp, 4.dp, 8.dp, 0.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                    RoundIcon(Icons.Back, "Previous week") { onSelect(date.minusWeeks(1)) }
+                    Text("${dayAndMonth(start)} – ${dayAndMonth(start.plusDays(6))}", color = Palette.Mute, style = MaterialTheme.typography.titleSmall)
+                    // Nothing can be logged in a later week, so there is no reason to go there.
+                    val more = start < weekStart(today)
+                    RoundIcon(Icons.Next, "Next week", enabled = more) { onSelect(date.plusWeeks(1)) }
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
                     for (day in 0L..6L) {
                         val cell = weekStart(date).plusDays(day)
                         DateCell(cell, dayMark(cell, sessions, programmes), cell == today, cell == date, Modifier.weight(1f)) { onSelect(cell) }
                     }
                 }
             }
+            val otherWeek = weekStart(date) != weekStart(today)
+            if (otherWeek) LinkButton("Back to today") { onSelect(today) }
             Column(Modifier.padding(20.dp, 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (programmes.isEmpty()) {
                     Card(Palette.Peach) {
@@ -90,7 +102,7 @@ fun TodayScreen(
                         Text("You’ve had four weeks of foundation. Move on when it feels right, there’s no rush.")
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                             LinkButton("Choose a date") { dialog = TodayDialog.Phase2 }
-                            LinkButton("Not now") { model.edit(programmes.last().copy(suggestionDismissed = true)) }
+                            LinkButton("Not now") { position.programme?.let { model.edit(it.copy(suggestionDismissed = true)) } }
                         }
                     }
                 }
@@ -112,9 +124,8 @@ fun TodayScreen(
                     Text(count, color = Palette.Mute)
                 }
                 if (paused) Text("Workouts still count, and the pause stays on.", Modifier.padding(4.dp, 0.dp, 4.dp, 8.dp), color = Palette.Mute)
-                Catalogue.workouts.filter { workout -> workout != next && finished.none { it.workoutId == workout.id } }.forEach { workout ->
-                    WeekRow(workout, date, sessions, paused, onOpen)
-                }
+                val shown = (finished.map { it.workoutId } + listOfNotNull(next?.id)).toSet()
+                weekLines(date, sessions, shown).forEach { WeekRow(it, paused) { of -> onOpen(it.workout.id, of ?: date) } }
             }
         }
         val bottom: Pair<String, () -> Unit>? = when {
@@ -123,7 +134,7 @@ fun TodayScreen(
                 val verb = if (training.session(date, next.id) == null) "Start" else "Continue"
                 "$verb Day ${next.day}" to { start(next) }
             }
-            date != today -> "Back to today" to { onSelect(today) }
+            date != today && weekStart(date) == weekStart(today) -> "Back to today" to { onSelect(today) }
             else -> null
         }
         bottom?.let { (text, action) -> PrimaryButton(text, Modifier.padding(20.dp, 10.dp, 20.dp, 12.dp), onClick = action) }
@@ -210,14 +221,18 @@ private fun PauseCard(programme: Programme?, onChange: () -> Unit) {
     }
 }
 
+/** Opens the session it describes, or the workout on the selected date when there is none. */
 @Composable
-private fun WeekRow(workout: Workout, date: LocalDate, sessions: List<Session>, paused: Boolean, onOpen: (String, LocalDate) -> Unit) {
-    val ofWeek = sessions.filter { it.workoutId == workout.id && weekStart(it.date) == weekStart(date) }
-    val session = ofWeek.find { it.status == SessionStatus.Complete } ?: ofWeek.find { it.date == date } ?: ofWeek.lastOrNull()
-    val whenDone = session?.let { ", " + longDate(it.date).substringBefore(' ') }.orEmpty()
+private fun WeekRow(line: WeekLine, paused: Boolean, onOpen: (LocalDate?) -> Unit) {
+    val (workout, session) = line
+    val note = when {
+        session != null -> ", " + longDate(session.date).substringBefore(' ')
+        paused -> ", two sets each"
+        else -> ""
+    }
     LinkRow(
         title = workout.name,
-        sub = "Day ${workout.day}" + if (paused && session == null) ", two sets each" else whenDone,
+        sub = "Day ${workout.day}$note",
         trailing = when (session?.status) {
             SessionStatus.Complete -> "Done"
             SessionStatus.Partial -> "Partly done"
@@ -225,7 +240,7 @@ private fun WeekRow(workout: Workout, date: LocalDate, sessions: List<Session>, 
             null -> null
         },
         done = session?.status == SessionStatus.Complete,
-    ) { onOpen(workout.id, if (session?.status == SessionStatus.Complete) session.date else date) }
+    ) { onOpen(session?.date) }
 }
 
 @Composable
@@ -241,12 +256,12 @@ fun StartDialog(training: Training, onDismiss: () -> Unit, onSave: (LocalDate) -
     ) { (start) -> start?.let(onSave) }
 }
 
-/** Checks dates of the current programme exactly as the database will. */
-fun Training.problemWith(programme: Programme): String? = dateProblem(programme, programmes.dropLast(1), today)?.message
+/** Checks dates exactly as the database will. */
+fun Training.problemWith(programme: Programme): String? = dateProblem(programme, programmes, today)?.message
 
 @Composable
 fun Phase2Dialog(training: Training, suggested: LocalDate?, onDismiss: () -> Unit, onSave: (Programme) -> Unit) {
-    val programme = training.programmes.last()
+    val programme = training.currentProgramme ?: return
     DatesDialog(
         title = "Strength building",
         text = "Full sets start on this date and run for 28 days, not counting a pause. Without a date, foundation continues.",
@@ -260,7 +275,7 @@ fun Phase2Dialog(training: Training, suggested: LocalDate?, onDismiss: () -> Uni
 /** Suggests today as the phase 2 date too, unless phase 2 had already begun before the pause. */
 @Composable
 fun ResumeDialog(training: Training, onDismiss: () -> Unit, onSave: (Programme) -> Unit) {
-    val programme = training.programmes.last()
+    val programme = training.currentProgramme ?: return
     val pause = programme.pause ?: return
     val phase2 = programme.phase2Start
     fun edited(dates: List<LocalDate?>) = programme.copy(pause = pause.copy(resumed = dates[0]), phase2Start = dates[1])

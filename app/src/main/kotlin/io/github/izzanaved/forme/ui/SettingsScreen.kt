@@ -36,12 +36,13 @@ import androidx.compose.ui.unit.dp
 import io.github.izzanaved.forme.domain.Pause
 import java.time.LocalDate
 
-private enum class SettingsDialog { New, Start, Pause, Resumed, Phase2 }
+private enum class SettingsDialog { New, Scheduled, Start, Pause, Resumed, Phase2 }
 
 @Composable
 fun SettingsScreen(training: Training, model: TrainingModel) {
     var dialog by rememberSaveable { mutableStateOf<SettingsDialog?>(null) }
-    val programme = training.programmes.lastOrNull()
+    val programme = training.currentProgramme
+    val scheduled = training.scheduledProgramme
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Header("Settings", "Changes save straight away")
         Column(Modifier.padding(20.dp, 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -72,7 +73,11 @@ fun SettingsScreen(training: Training, model: TrainingModel) {
                         color = Palette.Mute,
                         style = MaterialTheme.typography.bodySmall,
                     )
-                    LinkButton("Start a new programme") { dialog = SettingsDialog.New }
+                    if (scheduled == null) {
+                        LinkButton("Start a new programme") { dialog = SettingsDialog.New }
+                    } else {
+                        DateRow("Next programme", shortDate(scheduled.start)) { dialog = SettingsDialog.Scheduled }
+                    }
                 }
             }
             Card(Palette.Peach) {
@@ -86,6 +91,13 @@ fun SettingsScreen(training: Training, model: TrainingModel) {
     when (dialog) {
         null -> Unit
         SettingsDialog.New -> StartDialog(training, close, model::startProgramme)
+        SettingsDialog.Scheduled -> scheduled?.let {
+            DatesDialog(
+                "Next programme", "Your current programme goes on until this date. Clear the date to cancel the next one.",
+                listOf(DateField("Starts on", it.start, optional = true)), training.today,
+                { (start) -> start?.let { date -> training.problemWith(it.copy(start = date)) } }, close,
+            ) { (start) -> if (start == null) model.cancelScheduled(it) else model.edit(it.copy(start = start)) }
+        }
         SettingsDialog.Phase2 -> Phase2Dialog(training, programme?.phase2Start, close, model::edit)
         SettingsDialog.Start -> programme?.let {
             DatesDialog(

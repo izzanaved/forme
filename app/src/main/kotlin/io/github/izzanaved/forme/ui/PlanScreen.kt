@@ -63,12 +63,14 @@ fun PlanScreen(training: Training, onOpen: (String) -> Unit) {
                 }
             }
             SectionTitle("Your programme", Modifier.padding(top = 10.dp))
-            val programme = training.programmes.lastOrNull()
-            val spans = remember(programme, training.today) {
-                programme?.let { timeline(it, training.today) }
+            val programme = training.currentProgramme
+            val next = training.scheduledProgramme?.start
+            val spans = remember(programme, next, training.today) {
+                programme?.let { timeline(it, training.today, next) }
                     ?: listOf(ProgrammeState.Foundation, ProgrammeState.StrengthBuilding, ProgrammeState.ProgressiveOverload).map { Span(it, null, null) }
             }
             spans.forEach { Phase(it, training) }
+            next?.let { Text("Your next programme starts ${longDate(it)}.") }
             if (positionOn(training.today, training.programmes).state == ProgrammeState.Finished) {
                 Text("All three phases are done. Every workout stays here for as long as you like.", color = Palette.Mute)
             }

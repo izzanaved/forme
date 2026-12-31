@@ -86,4 +86,11 @@ fun previousWeight(exerciseId: String, before: LocalDate, sessions: List<Session
 data class WeekLine(val workout: Workout, val session: Session?)
 
 /** What to list for the week of [date], leaving out the workouts already shown in full as [shown]. */
-fun weekLines(date: LocalDate, sessions: List<Session>, shown: Set<String>): List<WeekLine> = emptyList()
+fun weekLines(date: LocalDate, sessions: List<Session>, shown: Set<String>): List<WeekLine> = Catalogue.workouts.flatMap { workout ->
+    val ofWeek = sessions.inWeekOf(date).filter { it.workoutId == workout.id }
+    val onDate = ofWeek.find { it.date == date }
+    val completed = ofWeek.find { it.status == SessionStatus.Complete && it != onDate }
+    val unfinished = ofWeek.filter { it.status != SessionStatus.Complete && it != onDate }
+    val own = WeekLine(workout, onDate).takeIf { workout.id !in shown }
+    if (completed != null) listOfNotNull(WeekLine(workout, completed), own.takeIf { onDate != null }) else unfinished.map { WeekLine(workout, it) } + listOfNotNull(own)
+}

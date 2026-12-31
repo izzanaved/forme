@@ -108,6 +108,9 @@ interface TrainingDao {
     @Update
     suspend fun update(programme: ProgrammeRow)
 
+    @Query("DELETE FROM programme WHERE id = :id")
+    suspend fun deleteProgramme(id: Long)
+
     @Transaction
     @Query("SELECT * FROM session ORDER BY date, id")
     fun sessions(): Flow<List<SessionWithExercises>>
