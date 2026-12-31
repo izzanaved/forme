@@ -14,6 +14,8 @@ for (const [id, ex] of Object.entries(EXERCISES)) {
   if (id === 'romanian-deadlift') {
     expect('knee stays softly bent, 5 to 30 degrees', Math.min(...knee) >= 5 && Math.max(...knee) <= 30, range(knee));
     expect('torso never passes horizontal', Math.max(...J.map((j) => j.lean)) <= 80, range(J.map((j) => j.lean)) + ' degrees from upright');
+    const neck = J.map((j) => { const s = sub(j.shoulder, j.hip); return Math.abs(deg(Math.atan2(s[1], s[0])) - j.headDir); });
+    expect('head stays in line with the spine, within 5 degrees', Math.max(...neck) <= 5, range(neck));
     const h = J.map((j) => (j.hand[1] - j.ankle[1]) / LEN.shank);
     expect('lowest dumbbell is between mid-shin and knee', Math.min(...h) > .4 && Math.min(...h) < 1, (Math.min(...h) * 100).toFixed(0) + '% of shin height');
     const step = J.map((j, i) => Math.abs(j.hand[0] - J[(i + 1) % 300].hand[0]));

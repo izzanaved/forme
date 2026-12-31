@@ -20,7 +20,7 @@
 <div><h1 style="margin: 0; font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">Dumbbell Romanian deadlifts</h1><p style="margin: 3px 0 0; color: #5F5675">Hamstrings and glutes · two dumbbells</p></div>
 <div style="display: flex; gap: 10px"><div style="flex: 1; background: #FBE2D5; border-radius: 18px; padding: 9px 14px"><span style="display: block; font-size: 20px; font-weight: 700">2 sets of 10</span><span style="font-size: 14px; color: #6B4A3B">Rest 60–90 sec</span></div>
 <label style="flex: 1; background: #FFFFFF; border: 1px solid #8A80A0; border-radius: 18px; padding: 8px 14px"><span style="display: flex; align-items: baseline; gap: 6px"><input value="8" inputmode="decimal" aria-label="Weight per hand in kilograms, optional" style="width: 16px; border: 0; padding: 0; background: none; font: 700 20px Figtree, 'Segoe UI', Roboto, sans-serif; color: #2B2440"><span style="font-weight: 600">kg per hand</span></span><span style="font-size: 14px; color: #5F5675">Last time 8 kg</span></label></div>
-<ol style="margin: 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 8px"><li style="padding-left: 4px">Stand tall with a dumbbell in each hand, knees soft.</li><li style="padding-left: 4px">Push your hips back. Keep your back flat and the weights close to your legs.</li><li style="padding-left: 4px">Stop between knee and mid-shin, or sooner if your back starts to round.</li><li style="padding-left: 4px">Push through your feet and squeeze your glutes to stand.</li></ol>
+<ol style="margin: 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 8px"><li style="padding-left: 4px">Stand tall with a dumbbell in each hand, knees soft.</li><li style="padding-left: 4px">Push your hips back. Keep your back flat, your head in line with it, and the weights close to your legs.</li><li style="padding-left: 4px">Stop between knee and mid-shin, or sooner if your back starts to round.</li><li style="padding-left: 4px">Push through your feet and squeeze your glutes to stand.</li></ol>
 <p style="margin: 0"><strong>Keep safe.</strong> Finish with 2–3 reps still in you. Stop if anything feels sharp or dizzy.</p>
 </main>
 <div style="padding: 10px 20px 20px; border-top: 1px solid #E6E0EC; display: flex; flex-direction: column; gap: 2px"><button type="button"  style="display: flex; align-items: center; justify-content: center; min-height: 56px; width: 100%; box-sizing: border-box; border: 0; border-radius: 18px; background: #40355F; color: #FFFFFF; font-size: 18px; font-weight: 600; text-decoration: none">Complete &amp; Next</button><div style="display: flex; justify-content: space-between"><button type="button" style="min-height: 48px; padding: 0 12px; border: 0; background: none; font-size: 16px; font-weight: 600">Previous</button><button type="button" style="min-height: 48px; padding: 0 12px; border: 0; background: none; font-size: 16px; font-weight: 600">Skip this one</button></div></div>
@@ -138,10 +138,11 @@ function deadlift(p) {
     x = mix(x, clear + 1.5, .5);
   }
   const elbow = add(shoulder, mul(sub(hand, shoulder), LEN.upperArm / reach)), wrist = add(shoulder, mul(sub(hand, shoulder), (LEN.upperArm + LEN.foreArm) / reach));
-  const b = trunk(hip, shoulder, 90 - lean * .9, -1), off = (q) => add(q, [7, 2.5]);
+  const headDir = 90 - lean; // the head moves with the spine
+  const b = trunk(hip, shoulder, headDir, -1), off = (q) => add(q, [7, 2.5]);
   const bell = (c, far) => far ? [shape(circle(c, 12), INK.frame)] : [shape(circle(c, 12), INK.plate), shape(circle(c, 8), INK.pad), shape(circle(c, 3), INK.frame)];
   return {
-    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean },
+    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean, headDir },
     shapes: [
       shape(bar([-105, -1.5], [130, -1.5], 3), INK.floor),
       ...bell(off(hand), true), ...arm(off(shoulder), off(elbow), off(wrist), true),

@@ -130,10 +130,11 @@ function deadlift(p) {
     x = mix(x, clear + 1.5, .5);
   }
   const elbow = add(shoulder, mul(sub(hand, shoulder), LEN.upperArm / reach)), wrist = add(shoulder, mul(sub(hand, shoulder), (LEN.upperArm + LEN.foreArm) / reach));
-  const b = trunk(hip, shoulder, 90 - lean * .9, -1), off = (q) => add(q, [7, 2.5]);
+  const headDir = 90 - lean; // the head moves with the spine
+  const b = trunk(hip, shoulder, headDir, -1), off = (q) => add(q, [7, 2.5]);
   const bell = (c, far) => far ? [shape(circle(c, 12), INK.frame)] : [shape(circle(c, 12), INK.plate), shape(circle(c, 8), INK.pad), shape(circle(c, 3), INK.frame)];
   return {
-    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean },
+    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean, headDir },
     shapes: [
       shape(bar([-105, -1.5], [130, -1.5], 3), INK.floor),
       ...bell(off(hand), true), ...arm(off(shoulder), off(elbow), off(wrist), true),

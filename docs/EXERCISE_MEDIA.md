@@ -15,7 +15,7 @@ Status: `not started` → `needs review` → `approved` → `in app`. Any later 
 | Dead bugs | 1 | not started | | none | |
 | Incline treadmill walking | 1 | not started | | none | |
 | Leg press | 2 | needs review (pilot) | 1, 2, 3 | none | |
-| Dumbbell Romanian deadlifts | 2 | needs review (pilot) | 4, 5, 6 | none | |
+| Dumbbell Romanian deadlifts | 2 | needs review (pilot) | 4, 5, 6, 7 | none | |
 | Seated leg curls | 2 | not started | | none | |
 | Hip thrust machine | 2 | not started | | none | |
 | Standing calf raises | 2 | not started | | none | |
@@ -38,7 +38,7 @@ Drafts are in [`media-review/pilots`](../media-review/pilots). None of them is i
 **Dumbbell Romanian deadlift.** Hips move back, knees bend 8 to 25 degrees, and the dumbbells stop between knee and mid-shin. The torso stops 18 degrees above horizontal.
 
 Limits of this review:
-- The reference pages could not be opened during drafting. The form points came from search-result excerpts of these pages, so the pages still need to be read in full.
+- Only reference 7 was read in full. It led to one correction: the head now moves with the spine. References 1 to 6 could not be opened, so their points came from search-result excerpts and still need to be read in full.
 - Joint ranges were checked by a script. That catches impossible poses, not poor technique.
 - No qualified person has reviewed either movement.
 
@@ -49,3 +49,4 @@ Limits of this review:
 4. NASM, [Dumbbell Romanian deadlift](https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift)
 5. Sweat, [How to do a dumbbell Romanian deadlift](https://sweat.com/blogs/fitness/how-to-dumbbell-romanian-deadlift)
 6. Peloton, [How to do an RDL](https://www.onepeloton.com/blog/how-to-do-a-rdl)
+7. University of Sussex, [Romanian deadlifts (dumbbells)](https://www.sussex.ac.uk/sport/documents/romanian-deadlift-%28dumbbells%29.pdf)

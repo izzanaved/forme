@@ -16,7 +16,7 @@
 <div style="display: flex; align-items: flex-end"><span style="width: 48px"></span><div style="flex: 1"><svg viewBox="{{ box }}" width="100%" height="320" role="img" aria-label="{{ label }}" style="display: block"><sc-for list="{{ shapes }}" as="s" hint-placeholder-count="20"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.width }}" stroke-linejoin="round"></path></sc-for></svg></div><div style="display: flex; flex-direction: column; padding-bottom: 14px"><button type="button" onClick="{{ replay }}" aria-label="Replay" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"></path></svg></button><button type="button" onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: none"><sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 6v12M15 6v12"></path></svg></sc-if><sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M8 5.5v13l10.5-6.5z"></path></svg></sc-if></button></div></div></div>
 <main style="flex: 1; min-height: 0; overflow-y: auto; background: #FFFFFF; color: #1F1A33; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; gap: 12px"><h1 style="margin: 0; font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">Romanian deadlifts</h1><span style="font-size: 44px; line-height: 0.8; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap">2×10</span></div>
 <p style="margin: 0; font-size: 17px">Hamstrings and glutes. Two dumbbells, 8 kg per hand last time.</p>
-<ol style="margin: 0; padding-left: 22px; font-size: 17px; display: flex; flex-direction: column; gap: 6px"><li>Stand tall with a dumbbell in each hand, knees soft.</li><li>Push your hips back. Keep your back flat and the weights close to your legs.</li><li>Stop between knee and mid-shin, or sooner if your back starts to round.</li></ol></main>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; display: flex; flex-direction: column; gap: 6px"><li>Stand tall with a dumbbell in each hand, knees soft.</li><li>Push your hips back. Keep your back flat, your head in line with it, and the weights close to your legs.</li><li>Stop between knee and mid-shin, or sooner if your back starts to round.</li></ol></main>
 <div style="display: flex; background: #1F1A33; color: #FFFFFF; padding: 0 0 16px"><button type="button" style="flex: 1; min-height: 72px; border: 0; background: none; font-size: 17px; font-weight: 600">Skip</button><button type="button" style="flex: 2.6; min-height: 72px; border: 0; background: #BFE3D3; color: #1F1A33; font-size: 20px; font-weight: 700">Complete &amp; Next</button></div>
 </div>
 </x-dc>
@@ -132,10 +132,11 @@ function deadlift(p) {
     x = mix(x, clear + 1.5, .5);
   }
   const elbow = add(shoulder, mul(sub(hand, shoulder), LEN.upperArm / reach)), wrist = add(shoulder, mul(sub(hand, shoulder), (LEN.upperArm + LEN.foreArm) / reach));
-  const b = trunk(hip, shoulder, 90 - lean * .9, -1), off = (q) => add(q, [7, 2.5]);
+  const headDir = 90 - lean; // the head moves with the spine
+  const b = trunk(hip, shoulder, headDir, -1), off = (q) => add(q, [7, 2.5]);
   const bell = (c, far) => far ? [shape(circle(c, 12), INK.frame)] : [shape(circle(c, 12), INK.plate), shape(circle(c, 8), INK.pad), shape(circle(c, 3), INK.frame)];
   return {
-    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean },
+    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean, headDir },
     shapes: [
       shape(bar([-105, -1.5], [130, -1.5], 3), INK.floor),
       ...bell(off(hand), true), ...arm(off(shoulder), off(elbow), off(wrist), true),
