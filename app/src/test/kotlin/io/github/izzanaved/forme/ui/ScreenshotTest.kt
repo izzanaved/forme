@@ -11,10 +11,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import io.github.izzanaved.forme.data.FormeDatabase
 import io.github.izzanaved.forme.data.TrainingRepository
@@ -30,6 +34,7 @@ import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -67,6 +72,10 @@ class ScreenshotTest {
     private val fresh = Training(today, emptyList(), emptyList(), trackWeight = false)
     private val paused = busy.copy(programmes = listOf(Programme(1, today.minusDays(40), pause = Pause(today.minusDays(9), today.plusDays(5)))), sessions = emptyList())
 
+    private val skipped = fresh.copy(
+        sessions = listOf(session(4, "day-1", today, SessionStatus.InProgress, false, 0).let { it.copy(entries = it.entries.map { e -> e.copy(state = ExerciseState.Skipped) }) }),
+    )
+
     private val screens: Map<String, @Composable () -> Unit> = mapOf(
         "today" to { TodayScreen(busy, today, model, {}, { _, _ -> }, {}) },
         "today-past" to { TodayScreen(busy, today.minusDays(2), model, {}, { _, _ -> }, {}) },
@@ -74,6 +83,7 @@ class ScreenshotTest {
         "today-paused" to { TodayScreen(paused, today, model, {}, { _, _ -> }, {}) },
         "workout" to { WorkoutScreen(busy, "day-2", today, model, {}, {}) },
         "workout-plan" to { WorkoutScreen(busy, "day-3", today, model, {}, {}) },
+        "workout-skipped" to { WorkoutScreen(skipped, "day-1", today, model, {}, {}) },
         "guided" to { GuidedScreen(busy, "day-2", today, 2, model, true, {}, {}) },
         "guided-no-animation" to { GuidedScreen(fresh, "day-1", today, 1, model, true, {}, {}) },
         "plan" to { PlanScreen(busy) {} },
@@ -92,15 +102,29 @@ class ScreenshotTest {
             }
         }
         val out = File("build/screens").apply { mkdirs() }
+        val splitWords = mutableListOf<String>()
         for (name in screens.keys) {
             shown = name
             compose.waitForIdle()
+            splitWords += splitWords().map { "$name: $it" }
             val image = compose.onRoot().captureToImage().asAndroidBitmap()
             val colours = (0 until image.width step 7).flatMap { x -> (0 until image.height step 7).map { image.getPixel(x, it) } }.toSet()
             assertTrue("$name is almost empty", colours.size > 10)
             File(out, "$name-$size.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
         db.close()
+        assertEquals("words split across lines", emptyList<String>(), splitWords)
+    }
+
+    private fun splitWords(): List<String> = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true).fetchSemanticsNodes().flatMap { node ->
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        layouts.flatMap { layout ->
+            val text = layout.layoutInput.text.text
+            (0 until layout.lineCount - 1).map(layout::getLineEnd)
+                .filter { it in 1 until text.length && text[it - 1].isLetterOrDigit() && text[it].isLetterOrDigit() }
+                .map { text.take(it) + "|" + text.drop(it) }
+        }
     }
 
     @Test
