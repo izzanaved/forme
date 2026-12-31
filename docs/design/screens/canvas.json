@@ -1,0 +1,128 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-31T18:40:00Z"
+ },
+ "title": "Forme design proposals",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u00b7 Today",
+   "is_interactive": true
+  },
+  "Checklist.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u00b7 Workout checklist",
+   "is_interactive": true
+  },
+  "Guided.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u00b7 Guided exercise",
+   "is_interactive": true
+  },
+  "Progress.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 860,
+   "title": "A \u00b7 Progress",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u00b7 Settings",
+   "is_interactive": true
+  },
+  "TodayPaused.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u00b7 Today, during the pause"
+  },
+  "PilotDeadlift.dc.html": {
+   "x": 0,
+   "y": 1430,
+   "w": 640,
+   "h": 760,
+   "title": "Pilot 1 \u00b7 Dumbbell Romanian deadlift",
+   "is_interactive": true
+  },
+  "PilotLegPress.dc.html": {
+   "x": 720,
+   "y": 1430,
+   "w": 640,
+   "h": 760,
+   "title": "Pilot 2 \u00b7 Leg press",
+   "is_interactive": true
+  },
+  "BoldToday.dc.html": {
+   "x": 1880,
+   "y": 1430,
+   "w": 390,
+   "h": 844,
+   "title": "B \u00b7 Today"
+  },
+  "BoldGuided.dc.html": {
+   "x": 2350,
+   "y": 1430,
+   "w": 390,
+   "h": 844,
+   "title": "B \u00b7 Guided exercise",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Checklist.dc.html",
+  "Guided.dc.html",
+  "Progress.dc.html",
+  "Settings.dc.html",
+  "TodayPaused.dc.html",
+  "PilotDeadlift.dc.html",
+  "PilotLegPress.dc.html",
+  "BoldToday.dc.html",
+  "BoldGuided.dc.html"
+ ],
+ "notes": {
+  "a": {
+   "x": 0,
+   "y": -240,
+   "text": "Direction A: Soft daylight",
+   "kind": "title1",
+   "maxW": 2700
+  },
+  "p": {
+   "x": 0,
+   "y": 1190,
+   "text": "Animation pilots",
+   "kind": "title1",
+   "maxW": 1360
+  },
+  "b": {
+   "x": 1880,
+   "y": 1190,
+   "text": "Direction B: Colour block",
+   "kind": "title1",
+   "maxW": 860
+  }
+ },
+ "designSystems": []
+}
