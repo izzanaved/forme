@@ -1,0 +1,53 @@
+# Forme
+
+Personal, offline-first Android workout app. `docs/SPEC.md` is the source of truth, `docs/PLAN.md` holds decisions and milestones.
+
+**Current state: planning.** Do not write app code until the owner has approved `docs/PLAN.md`. Update this line when that changes.
+
+## How to work
+1. **Look first.** Read the relevant code, spec section and plan before proposing anything.
+2. **Match effort to the task.** A typo needs no plan. A schema change needs a plan, tests and a review.
+3. **Clarify only what matters.** If the request is underspecified, state how you read it. Ask up to five questions together, only where the answer changes what gets built and the docs don't settle it. Suggest a default for each.
+4. **Challenge complexity.** Say so when a requirement is unnecessary or a simpler design would do.
+5. **Stay in scope.** Never add a feature, dependency, permission or network call without the owner's approval.
+6. **Verify before saying done.** Run the check and read its output. List what was not checked, what was assumed and what failed.
+
+If the owner asks only to refine a prompt, return the refined prompt and stop. Do not start the work.
+
+## Choosing skills
+Use the fewest skills that change the outcome: usually none or one, rarely more than three. Name the ones you use in one line.
+
+| Task | Skill |
+|---|---|
+| Question, typo, small doc edit | none |
+| Feature spanning several steps | `writing-plans` |
+| Phases, pause, dates, sessions, totals | `forme-training-rules` + `test-driven-development` |
+| Entities, DAOs, migrations, seed data, backup | `forme-room-safety` + `test-driven-development` |
+| Building or changing a screen | `forme-ui-accessibility` |
+| Animations, pictures, form cues | `forme-exercise-media` |
+| Bug or failing test | `systematic-debugging` |
+| Navigation structure | `navigation-3` |
+| First test setup | `testing-setup` |
+| SDK, emulator, installing, screenshots | `android-cli` |
+| About to report completion or commit code | `verification-before-completion` |
+
+`sharpen` and `reframe` run only when the owner types them. If one would help, suggest it. Do not imitate it.
+
+For security, use the built-in `/security-review`, and for code quality `/code-review`.
+
+## Where this project overrides its skills
+Installed third-party skills are unmodified copies. These rules win over them:
+- A `superpowers:name` reference means the local skill `name`. Skills not listed in `SKILLS.md` are deliberately absent: skip that step and do not install them.
+- **`writing-plans`:** save to `docs/plans/`. Work through plans in the current session, without subagents unless the owner asks.
+- **`test-driven-development`:** applies to behaviour. Not needed for build files, docs, theme values or drawings.
+- **`testing-setup`:** do not install Hilt or any other dependency injection framework. Propose each test library before adding it.
+- **`android-cli`:** its installer runs a script downloaded from Google. Ask before installing it.
+
+## Hard rules
+- This repository is public. Never commit the owner's real schedule, pause dates, health details, logs, signing keys or passwords.
+- No animation or illustration enters the app without the owner's recorded approval.
+- Never use destructive database migration.
+- Never commit media whose licence does not allow redistribution.
+
+## Environment
+Claude's cloud sessions have had no hardware acceleration, so do not count on an emulator there. Use local tests, and ask the owner to run phone checks. Never report a phone check as done unless someone did it.
