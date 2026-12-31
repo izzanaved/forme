@@ -12,7 +12,7 @@ The visual direction and the date marks are in `docs/design/README.md`. Until th
 ## Rules
 - **Touch:** targets are at least 48dp. "Complete & Next" and "Skip" must be hard to confuse.
 - **Contrast:** at least 4.5:1 for text, and 3:1 for large text, icons and control outlines. Pastel accents are for surfaces, not for text on off-white. Measure the values.
-- **Never colour alone:** calendar states (completed, partial, rest or unlogged, paused; a self-reported workout is completed) each need a shape, icon or label too. Do not use red or other guilt colours.
+- **Never colour alone:** calendar states (completed, partial, rest or unlogged, paused; a self-reported workout is completed) each need a shape, icon or label too. Keep the large filled date cells in `docs/design/README.md`, the same in Today and Progress, and add cues to them instead of replacing the fill. Do not use red or other guilt colours.
 - **Text size:** use `sp`, avoid fixed heights around text, and let content scroll. Check at 200% font scale on a narrow phone.
 - **Semantics:** prefer Material components, which already carry roles. For custom ones set role, state and label. Merge each exercise row into one node, such as "Leg press, 3 sets of 12, not done".
 - **Headings:** mark section titles as headings.

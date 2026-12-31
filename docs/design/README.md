@@ -9,15 +9,17 @@ Status: **direction approved, revised screens awaiting the owner's approval.** D
 - The demonstration takes about 40% of a guided screen, and less on short phones so the first step stays visible.
 - Weight entry appears only when weight tracking is on. It starts empty, with the last weight beside it as a reference.
 
-**Dates use one set of marks everywhere.** None of them relies on colour alone.
+**Dates use one cell design in Today and Progress.** The owner kept the original calendar with large filled date cells (31 December 2026). Icons and outlines are added to those cells and never replace the fill, so no state relies on colour alone.
 
-| State | Mark |
-|---|---|
-| Selected | Dark tile |
-| Today | Outlined tile |
-| Completed | Tick in a filled circle |
-| Partial | Half-filled circle |
-| Paused | Two bars |
+| State | Cell | Added cue |
+|---|---|---|
+| Completed | Solid dark circle | Tick on its edge |
+| Partial | Lavender circle, dark outline | Half-filled circle on its edge |
+| Paused | Striped circle, thin outline | Two bars on its edge |
+| Today | Dashed ring, around any fill | |
+| Selected | Dark tile behind the whole date; a completed circle turns white | |
+
+At 200% text, date numbers stop growing at 150% so a full week still fits a 360-wide phone. The selected date is also written out in full, or as "Today", in the page title.
 
 Figtree would be bundled with the app, because the app is offline. It is published under the SIL Open Font License, to be confirmed when the file is added.
 

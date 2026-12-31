@@ -24,6 +24,7 @@ def big(px):
     return px * 2
 def enlarge(html):
     html = html.replace('font-size: 13.0px', 'font-size: 17.0px')  # bottom bar labels stop at 130%
+    html = html.replace('font-size: 16.0px', 'font-size: 24.0px').replace('width: 38.0px; height: 38.0px', 'width: 46.0px; height: 46.0px')  # seven dates must fit one row, so their numbers stop at 150%
     html = re.sub(r'font-size: (\d+)px', lambda m: f'font-size: {big(int(m[1]))}px', html)
     return re.sub(r'font: (\d+) (\d+)px', lambda m: f'font: {m[1]} {big(int(m[2]))}px', html)
 
@@ -104,8 +105,7 @@ def header(title, sub):
     return f'<header style="flex: none; padding: 36px 20px 0"><h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{title}</h1><p style="margin: 4px 0 0; color: {MUTE}">{sub}</p></header>'
 H2 = 'margin: 0; font-size: 18px; font-weight: 700'
 
-# One marker language for the week strip and the month: dark tile = selected, outlined tile = today,
-# and a shape under the number for what happened. No meaning depends on colour alone.
+# Small state marks for lists. Dates use cell() instead.
 def mark(kind, light=False, size=18):
     fg, on = ('#FFFFFF', DEEP) if light else (DEEP, '#FFFFFF')
     if kind == 'Completed': return f'<span style="display: flex; align-items: center; justify-content: center; width: {size}px; height: {size}px; border-radius: 50%; background: {fg}; color: {on}">{ic("check", size - 6, 3.5)}</span>'
@@ -113,11 +113,23 @@ def mark(kind, light=False, size=18):
     if kind == 'Paused': return f'<span style="display: flex; color: {"#FFFFFF" if light else MUTE}">{ic("pause", size, 2.5)}</span>'
     return f'<span style="height: {size}px"></span>'
 DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-def day(n, name, kind='', today=False, selected=False, letter=True, size=18):
+HATCH = 'repeating-linear-gradient(135deg, #CFC7DB 0 2px, #F6F3F9 2px 6px)'
+CELL = {'Completed': f'background: {DEEP}; color: #FFFFFF; border: 2px solid {DEEP}', 'Partial': f'background: {LAV}; border: 2px solid {DEEP}',
+        'Paused': f'background: {HATCH}; border: 1px solid #857A9A', '': 'border: 2px solid transparent'}
+# One date cell for the week strip and the month: a large filled circle for what happened, with an icon on its edge.
+# Dashed ring = today, dark tile = selected. Inside a dark tile, a completed circle turns white.
+def cell(n, kind='', today=False, selected=False):
+    css = f'background: #FFFFFF; color: {DEEP}; border: 2px solid #FFFFFF' if selected and kind == 'Completed' else CELL[kind]
+    if today: css += f'; outline: 2px dashed {"#FFFFFF" if selected else DEEP}; outline-offset: {"1px" if kind else "-2px"}'
+    ink = '#FFFFFF' if selected and not kind else 'inherit' if kind == 'Completed' else INK
+    pad = '; background: #F6F3F9; border-radius: 6px; padding: 0 2px' if kind == 'Paused' else ''
+    badge = {'Completed': ic('check', 11, 4), 'Partial': '<svg width="11" height="11" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M9 1.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"></path></svg>', 'Paused': ic('pause', 11, 3.5)}.get(kind, '')
+    if badge: badge = f'<span style="position: absolute; right: -7px; bottom: -4px; box-sizing: border-box; width: 18px; height: 18px; border-radius: 9px; border: 1.5px solid {DEEP}; background: #FFFFFF; color: {DEEP}; display: flex; align-items: center; justify-content: center">{badge}</span>'
+    return f'<span style="position: relative; box-sizing: border-box; width: 38.0px; height: 38.0px; border-radius: 50%; display: flex; align-items: center; justify-content: center; {css}"><span style="font-size: 16.0px; line-height: 1.2; font-weight: {700 if kind or today or selected else 500}; color: {ink}{pad}">{n}</span>{badge}</span>'
+def day(n, name, kind='', today=False, selected=False, letter=True):
     label = f'{name} {n} October' + (', today' if today else '') + (f', {kind.lower()}' if kind else '')
-    tile = f'background: {DEEP}; color: #FFFFFF; border: 2px solid {DEEP}' if selected else f'background: #FFFFFF; border: 2px solid {DEEP}' if today else 'background: none; border: 2px solid transparent'
     top = f'<span style="font-size: 13px; line-height: 1.2; color: {"#E4DDF2" if selected else MUTE}">{name[0]}</span>' if letter else ''
-    return f'<button type="button" aria-label="{label}" aria-pressed="{"true" if selected else "false"}" style="box-sizing: border-box; min-width: 48px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: {"6px 0" if letter else "1px 0"}; border-radius: 16px; {tile}">{top}<span style="font-size: {18 if letter else 16}px; line-height: 1.2; font-weight: {700 if today or selected or kind else 500}">{n}</span>{mark(kind, selected, size)}</button>'
+    return f'<button type="button" aria-label="{label}" aria-pressed="{"true" if selected else "false"}" style="min-width: 48px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: {"7px 0 8px" if letter else "0"}; border: 0; border-radius: 16px; background: {DEEP if selected else "none"}">{top}{cell(n, kind, today, selected)}</button>'
 def week(selected=14, kinds={12: 'Completed'}):
     return f'<div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 14px 10px 0">' + ''.join(day(n, DAYS[i], kinds.get(n, ''), n == 14, n == selected) for i, n in enumerate(range(12, 19))) + '</div>'
 def row(name, sub, right=''):
@@ -246,15 +258,18 @@ def chart():
 arrow = lambda i, n: f'<button type="button" aria-label="{n}" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; background: none">{ic(i, 20)}</button>'
 def progress(file='Progress.dc.html', **k):
     kinds = {**{n: 'Paused' for n in range(1, 5)}, 5: 'Completed', 7: 'Completed', 9: 'Partial', 12: 'Completed'}
-    cells = ''.join(f'<span aria-hidden="true" style="text-align: center; font-size: 13.0px; color: {MUTE}">{d[0]}</span>' for d in DAYS) + '<span></span>' * 3 + ''.join(day(n, DAYS[(n + 2) % 7], kinds.get(n, ''), n == 14, False, False, 14) for n in range(1, 32))
-    key = ''.join(f'<span style="display: flex; align-items: center; gap: 6px">{mark(t, False, 16)}{t}</span>' for t in ('Completed', 'Partial', 'Paused')) + f'<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="box-sizing: border-box; width: 18px; height: 18px; border-radius: 6px; border: 2px solid {DEEP}; background: #FFFFFF"></span>Today</span>'
+    cells = ''.join(f'<span aria-hidden="true" style="text-align: center; font-size: 13.0px; color: {MUTE}">{d[0]}</span>' for d in DAYS) + '<span></span>' * 3 + ''.join(day(n, DAYS[(n + 2) % 7], kinds.get(n, ''), n == 14, False, False) for n in range(1, 32))
+    sample = lambda css, icon: f'<span aria-hidden="true" style="box-sizing: border-box; width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center; {css}">{icon}</span>'
+    half = f'<svg width="12" height="12" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="{DEEP}" stroke-width="3"></circle><path d="M9 1.5a7.5 7.5 0 0 0 0 15z" fill="{DEEP}"></path></svg>'
+    bars = f'<span style="display: flex; background: #F6F3F9; border-radius: 4px">{ic("pause", 12, 3.5)}</span>'
+    key = ''.join(f'<span style="display: flex; align-items: center; gap: 5px">{sample(css, icon)}{t}</span>' for t, css, icon in [('Completed', CELL['Completed'], ic('check', 14, 3.5)), ('Partial', CELL['Partial'], half), ('Paused', CELL['Paused'], bars), ('Today', f'border: 2px dashed {DEEP}', '')])
     stat = lambda bg, big_, small: f'<div style="flex: 1; min-width: 130px; background: {bg}; border-radius: 22px; padding: 10px 16px"><span style="display: block; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">{big_}</span>{small}</div>'
     page(file, 'Progress', header('Progress', 'Strength building, week 2 of 4') + f"""
 <main style="{MAIN}; padding: 14px 20px 12px">
 <div style="flex: none; display: flex; flex-wrap: wrap; gap: 10px">{stat(PEACH, '14', 'workout days')}{stat(MINT, '1 of 3', 'this week')}</div>
 <div style="flex: none; display: flex; align-items: center; justify-content: space-between; margin: 6px -12px 0 0"><h2 style="{H2}">October</h2><div style="display: flex">{arrow('back', 'Previous month')}{arrow('next', 'Next month')}</div></div>
 <div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -13px; row-gap: 1px">{cells}</div>
-<div style="flex: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 0 0; font-size: 14px; color: {MUTE}">{key}</div>
+<div style="flex: none; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 10px 0 0; font-size: 14px; color: {MUTE}">{key}</div>
 <div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 1px solid {LINE}; margin-top: 12px; padding-top: 4px"><h2 style="{H2}">Weights</h2><button type="button" style="display: flex; align-items: center; gap: 4px; min-height: 48px; border: 0; background: none; padding: 0; font-size: 16px; font-weight: 600">Leg press{ic('next', 18)}</button></div>
 <p style="flex: none; margin: 0 0 4px; font-size: 14px; color: {MUTE}">Load shown on the machine, in kg</p>{chart()}
 </main>""" + nav('progress'), **k)
