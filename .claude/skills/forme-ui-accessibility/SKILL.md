@@ -7,10 +7,12 @@ description: Accessibility rules and checks for Forme's Jetpack Compose screens.
 
 The app is used mid-workout: one hand, a quick glance, often tired. Accessible choices help every user here.
 
+Check the visual direction in `docs/PLAN.md` first. Until the owner has approved it, make proposals in `docs/design/`, not app screens.
+
 ## Rules
 - **Touch:** targets are at least 48dp. "Complete & Next" and "Skip" must be hard to confuse.
 - **Contrast:** at least 4.5:1 for text, and 3:1 for large text, icons and control outlines. Pastel accents are for surfaces, not for text on off-white. Measure the values.
-- **Never colour alone:** calendar states (completed, partial, rest or unlogged, paused) each need a shape, icon or label too. Do not use red or other guilt colours.
+- **Never colour alone:** calendar states (completed, partial, rest or unlogged, paused; a self-reported workout is completed) each need a shape, icon or label too. Do not use red or other guilt colours.
 - **Text size:** use `sp`, avoid fixed heights around text, and let content scroll. Check at 200% font scale on a narrow phone.
 - **Semantics:** prefer Material components, which already carry roles. For custom ones set role, state and label. Merge each exercise row into one node, such as "Leg press, 3 sets of 12, not done".
 - **Headings:** mark section titles as headings.

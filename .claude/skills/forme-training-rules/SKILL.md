@@ -19,14 +19,19 @@ description: Forme's rules for training phases, the planned pause, weeks, dates,
 - The pause ends only when the user resumes. Reaching the planned end date does not resume it.
 - A late resume moves later phases. It never shortens them or squeezes in missed sessions.
 - Paused dates are neutral: never "missed", and never part of a missed target.
-- The first week after resuming uses foundation volume.
-- Editing the pause never deletes or rewrites logged history.
+- The first seven dates from the actual resume date use foundation volume. Decide this from the session's date, never from the calendar week.
+- Counting the resume date as day 1: days 1–28 are phase 2, days 29–56 phase 3, day 57 onwards finished.
+- A workout logged on a paused date is allowed. It uses foundation prescriptions and counts normally, but never ends the pause or moves any phase date.
+- After phase 3 the programme is finished: phase 3 prescriptions stay available, nothing restarts by itself, and a new start date keeps all history.
+- With no pause set, foundation continues until the user pauses or chooses to start phase 2. The lighter days apply only after a pause.
+- Editing any programme date never deletes or rewrites logged history, including saved prescriptions.
 - Never raise a weight automatically.
 
 ## Sessions
 - Exercise state is one of: not done, done, skipped. Skipped never counts as done.
 - Session state is one of: in progress, partial, complete. The user finishes a session explicitly.
-- A workout marked complete directly is recorded as self-reported. Do not create exercise logs for it.
+- A workout marked complete directly is recorded as self-reported. Do not create exercise logs for it, and keep any real ones already there. In history, show its exercises as planned, never as done.
+- Creating a session saves a copy of its prescription. Always show a past session from that copy, never recalculated from today's dates. A backdated session uses the prescription for its own date under the dates in force when it is created.
 - The checklist and guided mode read and write the same session. Neither keeps its own copy.
 - Completing the same session twice changes nothing.
 - Missing weight means unknown, never zero.
@@ -48,6 +53,10 @@ Pick those the change can affect:
 - Midnight passing while a workout is open, and a time zone change.
 - Two templates on one date; the same template twice in one week.
 - Resuming early, on time and late; editing a pause that contains logged sessions.
+- Resuming midweek: days 7 and 8, 28 and 29, 56 and 57 from the resume date.
+- Changing the start, pause or resume date after sessions exist: their prescriptions stay the same.
+- A paused-date workout: totals go up, phase dates do not move.
+- Marking a partial session complete: real logs stay, no new ones appear.
 - No start date set, and no pause set.
 - Undoing the only completed session on a date.
 - Process death halfway through a workout.

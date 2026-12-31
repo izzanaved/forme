@@ -4,7 +4,7 @@ A calm, beginner-friendly Android workout companion for a three-phase strength p
 
 Forme works fully offline. It has no account, cloud sync, analytics, notifications or AI.
 
-> **Status: planning.** There is no app code or APK yet.
+> **Status: early setup.** A minimal app builds, but it has no workouts yet. The design is awaiting approval.
 
 ## What it will do
 
@@ -15,9 +15,9 @@ Forme works fully offline. It has no account, cloud sync, analytics, notificatio
 - Handle one planned, adjustable pause without calling it missed workouts.
 - Show progress without streaks, scores or guilt.
 
-## Proposed technology
+## Technology
 
-Kotlin, Jetpack Compose with Material 3, Room 3 and Navigation 3, in a single module. It will support Android 8.0 and newer. See the [plan](docs/PLAN.md) for reasons and versions.
+Kotlin, Jetpack Compose with Material 3, Room 3 and Navigation 3, in a single module. It supports Android 8.0 and newer. See the [plan](docs/PLAN.md) for reasons and versions.
 
 ## Your data
 
@@ -33,13 +33,24 @@ Forme is not medical advice. Stop if you feel sharp pain, dizziness or anything 
 |---|---|
 | [docs/SPEC.md](docs/SPEC.md) | What the app must do. The source of truth. |
 | [docs/PLAN.md](docs/PLAN.md) | Architecture, rules, milestones and open decisions |
+| [docs/design](docs/design/README.md) | Design proposals and how to rebuild them |
 | [docs/EXERCISE_MEDIA.md](docs/EXERCISE_MEDIA.md) | Review and approval status of every animation |
 | [CLAUDE.md](CLAUDE.md) | Instructions for AI-assisted development |
 | [SKILLS.md](SKILLS.md) | Installed agent skills, sources and versions |
 
 ## Building
 
-Build instructions will arrive with the first milestone.
+You need JDK 17 or newer and the Android SDK with platform 37.1. Android Studio can install both.
+
+```bash
+./gradlew assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. To run the tests:
+
+```bash
+./gradlew testDebugUnitTest
+```
 
 ## Licence
 

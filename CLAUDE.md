@@ -2,7 +2,7 @@
 
 Personal, offline-first Android workout app. `docs/SPEC.md` is the source of truth, `docs/PLAN.md` holds decisions and milestones.
 
-**Current state: planning.** Do not write app code until the owner has approved `docs/PLAN.md`. Update this line when that changes.
+**Current state: milestone 1, design approval.** The plan is approved. The visual direction and animation pilots are not, so do not build the full UI or start other animations until the owner approves them. Update this line when that changes.
 
 ## How to work
 1. **Look first.** Read the relevant code, spec section and plan before proposing anything.
@@ -48,6 +48,12 @@ Installed third-party skills are unmodified copies. These rules win over them:
 - No animation or illustration enters the app without the owner's recorded approval.
 - Never use destructive database migration.
 - Never commit media whose licence does not allow redistribution.
+
+## Commands
+- Everything CI runs: `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease`
+- Form checks for the pilots: `node media-review/pilots/check.js`
+
+Lint suggests renaming `mipmap-anydpi-v26`. Don't: the build then fails to find the icon.
 
 ## Environment
 Claude's cloud sessions have had no hardware acceleration, so do not count on an emulator there. Use local tests, and ask the owner to run phone checks. Never report a phone check as done unless someone did it.

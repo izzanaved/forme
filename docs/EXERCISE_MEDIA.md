@@ -14,8 +14,8 @@ Status: `not started` → `needs review` → `approved` → `in app`. Any later 
 | Cable tricep pushdowns | 1 | not started | | none | |
 | Dead bugs | 1 | not started | | none | |
 | Incline treadmill walking | 1 | not started | | none | |
-| Leg press | 2 | not started | | none | |
-| Dumbbell Romanian deadlifts | 2 | not started | | none | |
+| Leg press | 2 | needs review (pilot) | 1, 2, 3 | none | |
+| Dumbbell Romanian deadlifts | 2 | needs review (pilot) | 4, 5, 6 | none | |
 | Seated leg curls | 2 | not started | | none | |
 | Hip thrust machine | 2 | not started | | none | |
 | Standing calf raises | 2 | not started | | none | |
@@ -29,3 +29,23 @@ Status: `not started` → `needs review` → `approved` → `in app`. Any later 
 | Pallof press | 3 | not started | | none | |
 | Elliptical | 3 | not started | | none | |
 | Cool-down | All | not started | | none | |
+
+## Pilot notes
+Drafts are in [`media-review/pilots`](../media-review/pilots). None of them is in the app.
+
+**Leg press, 45-degree sled.** Knees go from 17 to 85 degrees of bend. Back and hips stay on the pad, feet flat on the plate. A seated machine would need different equipment drawn.
+
+**Dumbbell Romanian deadlift.** Hips move back, knees bend 8 to 25 degrees, and the dumbbells stop between knee and mid-shin. The torso stops 18 degrees above horizontal.
+
+Limits of this review:
+- The reference pages could not be opened during drafting. The form points came from search-result excerpts of these pages, so the pages still need to be read in full.
+- Joint ranges were checked by a script. That catches impossible poses, not poor technique.
+- No qualified person has reviewed either movement.
+
+## References
+1. NASM, [Leg press](https://www.nasm.org/resource-center/exercise-library/leg-press)
+2. ACE, [Seated leg press](https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/)
+3. WebMD, [How to do seated leg presses](https://www.webmd.com/fitness-exercise/how-to-do-seated-leg-presses)
+4. NASM, [Dumbbell Romanian deadlift](https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift)
+5. Sweat, [How to do a dumbbell Romanian deadlift](https://sweat.com/blogs/fitness/how-to-dumbbell-romanian-deadlift)
+6. Peloton, [How to do an RDL](https://www.onepeloton.com/blog/how-to-do-a-rdl)
