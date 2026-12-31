@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Forme</string>
+    <string name="setup_message">The app is installed and running. Workouts arrive once the design is approved.</string>
+</resources>
