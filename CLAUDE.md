@@ -2,7 +2,7 @@
 
 Personal, offline-first Android workout app. `docs/SPEC.md` is the source of truth, `docs/PLAN.md` holds decisions and milestones.
 
-**Current state: milestone 1, design approval.** The plan is approved. The visual direction and animation pilots are not, so do not build the full UI or start other animations until the owner approves them. Update this line when that changes.
+**Current state: milestone 1, awaiting approval.** The plan and the visual direction are approved. The revised screens and both animation pilots are not yet, so do not build the full UI. Do not start other animations until both pilots have passed all three gates in `docs/EXERCISE_MEDIA.md`. Update this paragraph when that changes.
 
 ## How to work
 1. **Look first.** Read the relevant code, spec section and plan before proposing anything.
@@ -22,7 +22,7 @@ Use the fewest skills that change the outcome: usually none or one, rarely more 
 | Question, typo, small doc edit | none |
 | Feature spanning several steps | `writing-plans` |
 | Phases, pause, dates, sessions, totals | `forme-training-rules` + `test-driven-development` |
-| Entities, DAOs, migrations, seed data, backup | `forme-room-safety` + `test-driven-development` |
+| Entities, DAOs, migrations, seed data, export and import | `forme-room-safety` + `test-driven-development` |
 | Building or changing a screen | `forme-ui-accessibility` |
 | Animations, pictures, form cues | `forme-exercise-media` |
 | Bug or failing test | `systematic-debugging` |
@@ -39,19 +39,22 @@ For security, use the built-in `/security-review`, and for code quality `/code-r
 Installed third-party skills are unmodified copies. These rules win over them:
 - A `superpowers:name` reference means the local skill `name`. Skills not listed in `SKILLS.md` are deliberately absent: skip that step and do not install them.
 - **`writing-plans`:** save to `docs/plans/`. Work through plans in the current session, without subagents unless the owner asks.
-- **`test-driven-development`:** applies to behaviour. Not needed for build files, docs, theme values or drawings.
+- **`test-driven-development`:** mandatory for all behaviour, from the first line: write the test, watch it fail, then write the code. Screens get Compose UI tests as they are built, and drawings get geometry tests. Not needed for build files, docs or theme values.
 - **`testing-setup`:** do not install Hilt or any other dependency injection framework. Propose each test library before adding it.
 - **`android-cli`:** its installer runs a script downloaded from Google. Ask before installing it.
 
 ## Hard rules
 - This repository is public. Never commit the owner's real schedule, pause dates, health details, logs, signing keys or passwords.
-- No animation or illustration enters the app without the owner's recorded approval.
+- No animation or illustration enters the release app before the owner's style approval, a qualified form review and an Android check are all recorded. Drafts may be in the debug source set only.
+- A milestone is not complete until its tests pass in CI.
 - Never use destructive database migration.
 - Never commit media whose licence does not allow redistribution.
 
 ## Commands
 - Everything CI runs: `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease`
 - Form checks for the pilots: `node media-review/pilots/check.js`
+- After changing `figure.js`: change the native copy in `app/src/debug/`, then run `node media-review/pilots/export-joints.js` so the native tests compare against it
+- Designs: `python3 docs/design/build.py`, then `node docs/design/check.js`
 
 Lint suggests renaming `mipmap-anydpi-v26`. Don't: the build then fails to find the icon.
 

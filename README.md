@@ -4,7 +4,7 @@ A calm, beginner-friendly Android workout companion for a three-phase strength p
 
 Forme works fully offline. It has no account, cloud sync, analytics, notifications or AI.
 
-> **Status: early setup.** A minimal app builds, but it has no workouts yet. The design is awaiting approval.
+> **Status: early setup.** A minimal app builds, but it has no workouts yet. The revised design and two animation pilots are awaiting approval.
 
 ## What it will do
 
@@ -14,6 +14,7 @@ Forme works fully offline. It has no account, cloud sync, analytics, notificatio
 - Optionally track the weights you use.
 - Handle one planned, adjustable pause without calling it missed workouts.
 - Show progress without streaks, scores or guilt.
+- Export your data to a file and import it again.
 
 ## Technology
 
@@ -21,7 +22,7 @@ Kotlin, Jetpack Compose with Material 3, Room 3 and Navigation 3, in a single mo
 
 ## Your data
 
-Logs will stay on your phone. Uninstalling the app or changing phones will erase them, because there is no backup.
+Logs will stay on your phone. Uninstalling the app or changing phones will erase them, unless you export them to a file first. That file is not encrypted.
 
 ## Safety
 
@@ -46,7 +47,7 @@ You need JDK 17 or newer and the Android SDK with platform 37.1. Android Studio 
 ./gradlew assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. To run the tests:
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The debug app also adds a "Forme pilots" icon, which shows draft animations for review. They are not exercise guidance. To run the tests:
 
 ```bash
 ./gradlew testDebugUnitTest

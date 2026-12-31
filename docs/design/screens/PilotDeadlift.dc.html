@@ -8,23 +8,23 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<style>body{margin:0}main{scrollbar-width:none}button{font-family:inherit;color:inherit}a{color:#2B2440}a:hover{color:#40355F}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<style>body{margin:0}button{font-family:inherit;color:inherit}main{scrollbar-width:none}a{color:#2B2440}a:hover{color:#40355F}</style>
 </helmet>
-<div style="width: 640px; height: 760px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FCFAF8; color: #2B2440; font-family: Figtree, 'Segoe UI', Roboto, sans-serif; font-size: 16px; line-height: 1.4">
-<div style="padding: 28px 32px 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Dumbbell Romanian deadlift</h1><span style="color: #5F5675">Free weight</span></div>
-<div style="margin: 0 32px; background: #EAE4F5; border-radius: 28px; padding: 16px 20px 12px"><svg viewBox="{{ box }}" width="100%" height="410" role="img" aria-label="{{ label }}" style="display: block"><sc-for list="{{ shapes }}" as="s" hint-placeholder-count="20"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.width }}" stroke-linejoin="round"></path></sc-for></svg></div>
-<div style="padding: 14px 32px 0; display: flex; align-items: center; gap: 12px"><button type="button" onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: #EAE4F5"><sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 6v12M15 6v12"></path></svg></sc-if><sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M8 5.5v13l10.5-6.5z"></path></svg></sc-if></button><button type="button" onClick="{{ replay }}" aria-label="Replay" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: #EAE4F5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"></path></svg></button><label style="flex: 1; display: flex; flex-direction: column; font-size: 14px; color: #5F5675">Drag to check any position<input type="range" min="0" max="5" step="0.02" value="{{ time }}" onInput="{{ seek }}" onChange="{{ seek }}" style="width: 100%; height: 28px; margin: 0; accent-color: #40355F"></label><span aria-hidden="true" style="width: 74px; text-align: right; font-weight: 600">{{ phase }}</span></div>
-<ul style="margin: 0; padding: 14px 32px 0 52px; display: flex; flex-direction: column; gap: 6px"><li>Hips travel back; knees stay softly bent, 8 to 25 degrees</li><li>Back stays flat with the head in line, and never drops below level</li><li>Dumbbells stay close to the legs and stop between knee and mid-shin</li><li>Finishes standing tall, without leaning back</li></ul>
+<div style="width: 640px; height: 790px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FCFAF8; color: #2B2440; font-family: Figtree, 'Segoe UI', Roboto, sans-serif; font-size: 16px; line-height: 1.4">
+<div style="padding: 28px 32px 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Dumbbell Romanian deadlift</h1><span style="color: #5F5675">Free weight</span></div>
+<div style="margin: 0 32px; background: #EAE4F5; border-radius: 28px; padding: 12px 16px"><svg viewBox="{{ box }}" width="100%" height="420" role="img" aria-label="{{ label }}" style="display: block"><sc-for list="{{ shapes }}" as="s" hint-placeholder-count="20"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.width }}" stroke-linejoin="round"></path></sc-for></svg></div>
+<div style="padding: 14px 32px 0; display: flex; align-items: center; gap: 12px"><button type="button" onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: #EAE4F5"><sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></sc-if><sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg></sc-if></button><button type="button" onClick="{{ replay }}" aria-label="Replay" style="flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: #EAE4F5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"></path></svg></button><label style="flex: 1; display: flex; flex-direction: column; font-size: 14px; color: #5F5675">Drag to check any position<input type="range" min="0" max="5" step="0.02" value="{{ time }}" onInput="{{ seek }}" onChange="{{ seek }}" style="width: 100%; height: 28px; margin: 0; accent-color: #40355F"></label><span aria-hidden="true" style="width: 74px; text-align: right; font-weight: 600">{{ phase }}</span></div>
+<ul style="margin: 0; padding: 14px 32px 0 52px; display: flex; flex-direction: column; gap: 6px"><li>Hips travel back while the knees stay softly bent</li><li>Back flat, head in line with it</li><li>Straight wrists, firm grip, and weights close to the legs</li><li>Whole foot on the floor (green line)</li><li>The depth shown is an example. Go only as low as your back stays flat</li></ul>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 640, "height": 760}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 640, "height": 790}}'>
 // Forme exercise figures: side view, drawn from joint positions.
 // Units: body height = 300. World y points up; paths are flipped for SVG.
 // Segment lengths are fractions of height (Drillis and Contini, 1966).
 const H = 300;
 const LEN = { thigh: .245 * H, shank: .246 * H, torso: .288 * H, upperArm: .186 * H, foreArm: .146 * H, grip: .05 * H, foot: .152 * H };
-const INK = { skin: '#9C8CC4', skinFar: '#C3B8DC', top: '#F2A98C', topFar: '#D98F73', legs: '#40355F', legsFar: '#75699A', shoe: '#FFFFFF', shoeFar: '#E9E4F3', line: '#2B2440', pad: '#5C5470', frame: '#A9A3B5', frameDark: '#7E778D', plate: '#3A3447', stop: '#E0703F', floor: '#D8D0E6' };
+const INK = { skin: '#9C8CC4', skinFar: '#C3B8DC', top: '#F2A98C', topFar: '#D98F73', legs: '#40355F', legsFar: '#75699A', shoe: '#FFFFFF', shoeFar: '#E9E4F3', line: '#2B2440', pad: '#5C5470', frame: '#A9A3B5', frameDark: '#7E778D', plate: '#3A3447', stop: '#E0703F', floor: '#D8D0E6', footplate: '#2F2A3D', contact: '#12805F', skinLine: '#6F5F9C' };
 
 const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI;
 const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
@@ -86,13 +86,34 @@ function leg(hip, knee, ankle, sole, toe, front, far) {
     shape(smooth([s(-10, -9), s(-12, -2), s(-7, 5), s(3, 6), s(14, 0), s(27, -4), s(34, -7.5), s(33, -11.7), s(10, -11.7), s(-8, -11.7)]), far ? INK.shoeFar : INK.shoe, { stroke: far ? INK.legsFar : INK.line, width: 1.6 }),
   ];
 }
-function arm(shoulder, elbow, wrist, far) {
+// A dumbbell seen at an angle, so both heads, the handle and the hand are visible.
+// axis points along the handle, away from the viewer. Returned in two layers: behind and in front of the hand.
+const BELL = { spread: 15.5, half: 3, narrow: 3.4, tall: 11.5, fist: 5.2 };
+function dumbbell(hand, axis, far) {
+  const up = [-axis[1], axis[0]], at = (x, y) => add(add(hand, mul(axis, x)), mul(up, y));
+  const disc = (x, k) => smooth(Array.from({ length: 12 }, (_, i) => at(x + k * BELL.narrow * Math.cos(i * Math.PI / 6), k * BELL.tall * Math.sin(i * Math.PI / 6))));
+  const head = (x) => [
+    shape(disc(x + BELL.half, 1), far ? INK.frame : INK.plate),
+    shape(poly([at(x - BELL.half, BELL.tall), at(x + BELL.half, BELL.tall), at(x + BELL.half, -BELL.tall), at(x - BELL.half, -BELL.tall)]), far ? INK.frame : INK.plate),
+    shape(disc(x - BELL.half, 1), far ? '#BDB8C7' : INK.pad), shape(disc(x - BELL.half, .5), far ? INK.frame : INK.plate),
+  ];
+  return { back: [...head(BELL.spread), line(at(-BELL.spread, 0), at(BELL.spread - BELL.half, 0), far ? '#BDB8C7' : INK.frame, 4.5)], front: head(-BELL.spread), at };
+}
+// A closed fist around the handle, with the thumb on the forward side.
+function fist(wrist, hand, at, far) {
+  const c = far ? INK.skinFar : INK.skin;
+  const parts = [shape(chain([[wrist, 4], [at(0, 2.5), 5], [at(0, -1.5), BELL.fist]]), c)];
+  if (!far) parts.push(line(at(3.6, 4.5), at(4.4, -3.2), INK.skinLine, 1.1), line(at(-2.2, -5.6), at(-2.2, -2.4), INK.skinLine, .9), line(at(.8, -5.8), at(.8, -2.6), INK.skinLine, .9));
+  return parts;
+}
+function arm(shoulder, elbow, wrist, far, open) {
   const c = far ? INK.skinFar : INK.skin, end = add(wrist, mul(sub(wrist, elbow), 11 / len(sub(wrist, elbow))));
   return [
     shape(chain([[shoulder, 8], [along(shoulder, elbow, .4, 0), 7.6], [elbow, 6.1], [along(elbow, wrist, .3, 0), 6.1], [wrist, 4]]), c),
-    shape(chain([[wrist, 4], [end, 5.4]]), c),
+    ...(open ? [] : [shape(chain([[wrist, 4], [end, 5.4]]), c)]),
   ];
 }
+const line = (a, b, colour, width) => shape('M' + pt(a) + 'L' + pt(b), 'none', { stroke: colour, width });
 const sleeve = (s, e, far) => shape(chain([[s, 9.4], [along(s, e, .3, 0), 9]]), far ? INK.topFar : INK.top);
 // flat: the back is pressed against a pad, so its outline is straight.
 function trunk(hip, shoulder, headDir, front, flat) {
@@ -116,35 +137,39 @@ function deadlift(p) {
   const knee = add(ankle, mul(dir(90 - shankLean), LEN.shank));
   const hip = add(knee, mul(dir(90 + thighLean), LEN.thigh));
   const shoulder = add(hip, mul(dir(90 - lean), LEN.torso));
-  const reach = LEN.upperArm + LEN.foreArm + LEN.grip - .5;
-  // Slide the straight arm until the dumbbell just clears the front of the leg.
+  const lower = LEN.foreArm + LEN.grip, soft = rad(8); // elbow bend
+  const reach = Math.sqrt(LEN.upperArm ** 2 + lower ** 2 + 2 * LEN.upperArm * lower * Math.cos(soft));
   const legFront = (y) => {
     if (y > knee[1]) { const t = Math.min(1, (y - knee[1]) / (hip[1] - knee[1])); return mix(knee[0], hip[0], t) + mix(9.5, 14.5, t); }
     const t = Math.max(0, (y - ankle[1]) / (knee[1] - ankle[1])); return mix(ankle[0], knee[0], t) + mix(5.5, 9.5, t);
   };
-  let hand = [0, 0], x = 20;
+  // Hang the arm so the fist just clears the front of the leg.
+  let hand = [0, 0], x = 20, clear = 0;
   for (let i = 0; i < 30; i++) {
     const y = shoulder[1] - Math.sqrt(reach * reach - (x - shoulder[0]) ** 2);
-    hand = [x, y];
-    let clear = -99; for (let k = -12; k <= 12; k += 3) clear = Math.max(clear, legFront(y + k) + Math.sqrt(144 - k * k));
-    x = mix(x, clear + 1.5, .5);
+    hand = [x, y]; clear = -99;
+    for (let k = -5; k <= 5; k += 2.5) clear = Math.max(clear, legFront(y + k));
+    x = mix(x, clear + BELL.fist + 2.5, .5);
   }
-  const elbow = add(shoulder, mul(sub(hand, shoulder), LEN.upperArm / reach)), wrist = add(shoulder, mul(sub(hand, shoulder), (LEN.upperArm + LEN.foreArm) / reach));
+  const elbow = joint(shoulder, hand, LEN.upperArm, lower, -1), wrist = add(elbow, mul(sub(hand, elbow), LEN.foreArm / lower));
   const headDir = 90 - lean; // the head moves with the spine
   const b = trunk(hip, shoulder, headDir, -1), off = (q) => add(q, [7, 2.5]);
-  const bell = (c, far) => far ? [shape(circle(c, 12), INK.frame)] : [shape(circle(c, 12), INK.plate), shape(circle(c, 8), INK.pad), shape(circle(c, 3), INK.frame)];
+  const down = mul(sub(hand, wrist), 1 / LEN.grip), axis = [-down[1], down[0]];
+  const near = dumbbell(hand, axis, false), farBell = dumbbell(off(hand), axis, true);
   return {
-    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean, headDir },
+    joints: { ankle, knee, hip, shoulder, elbow, wrist, hand, sole: [0, -1], lean, headDir, legGap: hand[0] - BELL.fist - clear, bell: { heads: [near.at(-BELL.spread, 0), near.at(BELL.spread, 0)], headHalf: BELL.half + BELL.narrow, fistHalf: BELL.fist } },
     shapes: [
       shape(bar([-105, -1.5], [130, -1.5], 3), INK.floor),
-      ...bell(off(hand), true), ...arm(off(shoulder), off(elbow), off(wrist), true),
+      ...farBell.back, ...arm(off(shoulder), off(elbow), off(wrist), true, true), ...fist(off(wrist), off(hand), farBell.at, true), ...farBell.front,
       ...leg(off(hip), off(knee), off(ankle), [0, -1], [1, 0], -1, true),
       ...b.head, ...leg(hip, knee, ankle, [0, -1], [1, 0], -1, false), ...b.pelvis, ...b.body,
-      ...arm(shoulder, elbow, wrist, false), sleeve(shoulder, elbow, false), ...bell(hand, false),
+      ...near.back, ...arm(shoulder, elbow, wrist, false, true), ...fist(wrist, hand, near.at, false), sleeve(shoulder, elbow, false), ...near.front,
+      line([-9, .4], [33, .4], INK.contact, 2.6),
     ],
   };
 }
 
+const SLED = { half: 13, stop: 5 }; // half-lengths along the rail
 // ---------- 45-degree leg press. p: 0 legs nearly straight, 1 lowest point ----------
 function legPress(p) {
   const back = 152, plateFacing = 35, rail = dir(45), hip = [0, 0];
@@ -154,36 +179,43 @@ function legPress(p) {
   const shoulder = mul(dir(back), LEN.torso);
   const handle = [8, -7], wristAim = sub(handle, mul(dir(-25), 8));
   const elbow = joint(shoulder, wristAim, LEN.upperArm, LEN.foreArm, -1);
-  const N = dir(plateFacing), toe = [-N[1], N[0]], face = add(ankle, mul(N, 12.5));
+  const N = dir(plateFacing), toe = [-N[1], N[0]], face = add(ankle, mul(N, 12));
+  const slideAt = (a) => { const c = add(add(a, mul(N, 21)), mul(toe, -6)); return (c[0] - 78) * rail[0] + (c[1] - 32) * rail[1]; };
+  // The stop catches the sled just after the lowest working position.
+  const lowestSlide = slideAt(lowest), stop = lowestSlide - SLED.half - 5 - SLED.stop;
   const plateBase = add(face, mul(toe, -34)), plateTop = add(face, mul(toe, 52));
   const carriage = add(add(face, mul(N, 9)), mul(toe, -6));
-  const line = (s) => add([78, 32], mul(rail, s)); // rail under the sled
-  const slide = (carriage[0] - 78) * rail[0] + (carriage[1] - 32) * rail[1], shoe = line(slide);
+  const track = (s) => add([78, 32], mul(rail, s)); // rail under the sled
+  const slide = slideAt(ankle), shoe = track(slide);
   const bd = dir(back), bn = [-bd[1], bd[0]], pad = (s, o) => add(mul(bd, s), mul(bn, o));
   const seat = dir(14), sn = [-seat[1], seat[0]], st = (s, o) => add(mul(seat, s), mul(sn, o));
   const floor = -78, b = trunk(hip, shoulder, back - 4, -1, true), off = (q) => add(q, [3, 5]);
   const round = (d, fill, w) => shape(d, fill, { stroke: fill, width: w, join: 'round' });
   const disc = add(carriage, mul(N, 17));
   return {
-    joints: { ankle, knee, hip, shoulder, elbow, wrist: wristAim, sole: N, trunkDir: back },
+    joints: { ankle, knee, hip, shoulder, elbow, wrist: wristAim, sole: N, trunkDir: back, stopGap: slide - SLED.half - stop - SLED.stop, foot: { heel: add(add(ankle, mul(toe, -8)), mul(N, 11.7)), ball: add(add(ankle, mul(toe, 28)), mul(N, 11.7)), plate: face, normal: N } },
     shapes: [
       shape(bar([-175, floor - 1.5], [262, floor - 1.5], 3), INK.floor),
       // Frame
       shape(bar([-120, floor + 5], [232, floor + 5], 10), INK.frameDark),
       shape(bar([-92, floor + 8], pad(84, 26), 8), INK.frameDark), shape(bar([-6, floor + 8], pad(6, 24), 9), INK.frameDark),
-      shape(bar([8, floor + 8], line(-22), 9), INK.frameDark), shape(bar([222, floor + 8], line(168), 9), INK.frameDark),
-      shape(bar(line(-24), line(170), 8), INK.frame),
-      shape(bar(add(line(-9), mul([-rail[1], rail[0]], 0)), add(line(-9), mul([-rail[1], rail[0]], 15)), 8), INK.stop),
+      shape(bar([8, floor + 8], track(-22), 9), INK.frameDark), shape(bar([222, floor + 8], track(168), 9), INK.frameDark),
+      shape(bar(track(-24), track(170), 8), INK.frame),
       // Pads
       round(poly([pad(-8, 19), pad(140, 19), pad(140, 26), pad(-8, 26)]), INK.pad, 5),
       round(poly([pad(104, 13), pad(136, 13), pad(136, 19), pad(104, 19)]), INK.pad, 5),
       round(poly([st(-6, -25), st(30, -25), st(30, -19), st(-6, -19)]), INK.pad, 5),
       // Far leg, then sled, then near leg
       ...leg(off(hip), off(knee), off(ankle), N, toe, 1, true),
-      shape(circle(disc, 31), INK.frame), shape(circle(disc, 27), INK.plate), shape(circle(disc, 9), INK.frame),
+      shape(circle(disc, 31), INK.frameDark), shape(circle(disc, 27), INK.frame), shape(circle(disc, 9), INK.frameDark),
+      // Safety stop: a bright block fixed to the rail.
+      shape(poly([[-SLED.stop, -6], [SLED.stop, -6], [SLED.stop, 17], [-SLED.stop, 17]].map(([a, b]) => add(track(stop + a), mul([-rail[1], rail[0]], b)))), INK.stop),
       shape(bar(carriage, shoe, 11), INK.frameDark), shape(bar(add(shoe, mul(rail, -13)), add(shoe, mul(rail, 13)), 14), INK.frameDark),
-      round(poly([plateBase, plateTop, add(plateTop, mul(N, 5)), add(plateBase, mul(N, 5))]), INK.frameDark, 3),
+      round(poly([plateBase, plateTop, add(plateTop, mul(N, 5)), add(plateBase, mul(N, 5))]), INK.footplate, 3),
       ...b.head, ...b.body, ...b.pelvis, ...leg(hip, knee, ankle, N, toe, 1, false),
+      // Green lines mark what stays in contact: back and hips on the pad, heel to toe on the plate.
+      line(pad(-6, 17.6), pad(92, 17.6), INK.contact, 2.6),
+      line(add(face, mul(toe, -9)), add(face, mul(toe, 33)), INK.contact, 2.6),
       shape(bar(st(2, -22), handle, 5), INK.frame),
       ...arm(shoulder, elbow, wristAim, false), sleeve(shoulder, elbow, false),
     ],
@@ -219,7 +251,7 @@ componentDidMount() {
 componentWillUnmount() { cancelAnimationFrame(this.frame); this.motion.removeEventListener('change', this.onMotion); }
 renderVals() {
 const ex = EXERCISES['romanian-deadlift'], pose = poseAt(this.state.time), playing = this.state.playing;
-return { box: ex.box, shapes: ex.draw(pose.p).shapes, phase: ex.phases[pose.phase], playing, paused: !playing, playLabel: playing ? 'Pause' : 'Play', label: "Side view. A person stands holding dumbbells, pushes the hips back and lowers them close to the legs to between knee and mid-shin with a flat back, then stands up again.",
+return { box: ex.box, shapes: ex.draw(pose.p).shapes, phase: ex.phases[pose.phase], playing, paused: !playing, playLabel: playing ? 'Pause' : 'Play', label: "Side view. A person stands holding dumbbells, pushes the hips back and lowers them close to the legs with a flat back, then stands up again.",
   toggle: () => this.setState({ playing: !playing }), replay: () => this.setState({ time: 0, playing: true }), time: this.state.time, seek: (e) => this.setState({ time: Math.min(4.99, Number(e.target.value)), playing: false }) };
 }
 }

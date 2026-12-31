@@ -28,7 +28,7 @@ The primary workflow is `CLAUDE.md` plus four Superpowers skills. The full Super
 | Skill | Use it for | Gap it fills |
 |---|---|---|
 | `forme-training-rules` | Phases, pause, dates, sessions, totals | Rules specific to this app |
-| `forme-room-safety` | Database, migrations, seed data, backup | No official Room skill found |
+| `forme-room-safety` | Database, migrations, seed data, export and import | No official Room skill found |
 | `forme-exercise-media` | Animations, form accuracy, rights, owner approval | Nothing suitable found |
 | `forme-ui-accessibility` | Every screen and component | No official Compose accessibility skill found |
 

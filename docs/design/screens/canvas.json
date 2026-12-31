@@ -1,128 +1,193 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-31T18:40:00Z"
- },
- "title": "Forme design proposals",
- "launch": {
-  "view": "canvas"
- },
- "pages": [],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A \u00b7 Today",
-   "is_interactive": true
+  "attachments": {},
+  "boards": {
+    "Checklist.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Workout checklist",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Guided.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Guided exercise, weight tracking on",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "GuidedLargeText.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "200% text · Guided",
+      "w": 360,
+      "x": 1320,
+      "y": 2610
+    },
+    "GuidedNoWeight.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Guided, weight tracking off",
+      "w": 390,
+      "x": 1440,
+      "y": 1350
+    },
+    "GuidedSmall.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "title": "Small phone · Guided",
+      "w": 360,
+      "x": 440,
+      "y": 2610
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Today",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "PilotDeadlift.dc.html": {
+      "h": 790,
+      "is_interactive": true,
+      "title": "Pilot 1 · Dumbbell Romanian deadlift",
+      "w": 640,
+      "x": 0,
+      "y": 1350
+    },
+    "PilotLegPress.dc.html": {
+      "h": 790,
+      "is_interactive": true,
+      "title": "Pilot 2 · 45-degree leg press",
+      "w": 640,
+      "x": 720,
+      "y": 1350
+    },
+    "Plan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Plan",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Progress.dc.html": {
+      "h": 930,
+      "is_interactive": true,
+      "title": "Progress",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Settings.dc.html": {
+      "h": 930,
+      "is_interactive": true,
+      "title": "Settings",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "TodayLargeText.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "200% text · Today",
+      "w": 360,
+      "x": 880,
+      "y": 2610
+    },
+    "TodayPast.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Another date selected",
+      "w": 390,
+      "x": 1910,
+      "y": 1350
+    },
+    "TodayPaused.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "During the pause",
+      "w": 390,
+      "x": 2380,
+      "y": 1350
+    },
+    "TodaySmall.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "title": "Small phone · Today",
+      "w": 360,
+      "x": 0,
+      "y": 2610
+    }
   },
-  "Checklist.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A \u00b7 Workout checklist",
-   "is_interactive": true
+  "createdOnFiles": {
+    "at": "2026-12-31T18:40:00Z",
+    "v": 1
   },
-  "Guided.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A \u00b7 Guided exercise",
-   "is_interactive": true
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
   },
-  "Progress.dc.html": {
-   "x": 1410,
-   "y": 0,
-   "w": 390,
-   "h": 860,
-   "title": "A \u00b7 Progress",
-   "is_interactive": true
+  "noteOrder": [
+    "a",
+    "p",
+    "b",
+    "s"
+  ],
+  "notes": {
+    "a": {
+      "kind": "title1",
+      "maxW": 2700,
+      "text": "Soft daylight",
+      "w": 240,
+      "x": 0,
+      "y": -240
+    },
+    "b": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Other states",
+      "w": 240,
+      "x": 1440,
+      "y": 1110
+    },
+    "p": {
+      "kind": "title1",
+      "maxW": 1360,
+      "text": "Animation pilots",
+      "w": 240,
+      "x": 0,
+      "y": 1110
+    },
+    "s": {
+      "kind": "title1",
+      "maxW": 1680,
+      "text": "Small phones and large text",
+      "w": 240,
+      "x": 0,
+      "y": 2370
+    }
   },
-  "Settings.dc.html": {
-   "x": 1880,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A \u00b7 Settings",
-   "is_interactive": true
-  },
-  "TodayPaused.dc.html": {
-   "x": 2350,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "A \u00b7 Today, during the pause"
-  },
-  "PilotDeadlift.dc.html": {
-   "x": 0,
-   "y": 1430,
-   "w": 640,
-   "h": 760,
-   "title": "Pilot 1 \u00b7 Dumbbell Romanian deadlift",
-   "is_interactive": true
-  },
-  "PilotLegPress.dc.html": {
-   "x": 720,
-   "y": 1430,
-   "w": 640,
-   "h": 760,
-   "title": "Pilot 2 \u00b7 Leg press",
-   "is_interactive": true
-  },
-  "BoldToday.dc.html": {
-   "x": 1880,
-   "y": 1430,
-   "w": 390,
-   "h": 844,
-   "title": "B \u00b7 Today"
-  },
-  "BoldGuided.dc.html": {
-   "x": 2350,
-   "y": 1430,
-   "w": 390,
-   "h": 844,
-   "title": "B \u00b7 Guided exercise",
-   "is_interactive": true
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Checklist.dc.html",
-  "Guided.dc.html",
-  "Progress.dc.html",
-  "Settings.dc.html",
-  "TodayPaused.dc.html",
-  "PilotDeadlift.dc.html",
-  "PilotLegPress.dc.html",
-  "BoldToday.dc.html",
-  "BoldGuided.dc.html"
- ],
- "notes": {
-  "a": {
-   "x": 0,
-   "y": -240,
-   "text": "Direction A: Soft daylight",
-   "kind": "title1",
-   "maxW": 2700
-  },
-  "p": {
-   "x": 0,
-   "y": 1190,
-   "text": "Animation pilots",
-   "kind": "title1",
-   "maxW": 1360
-  },
-  "b": {
-   "x": 1880,
-   "y": 1190,
-   "text": "Direction B: Colour block",
-   "kind": "title1",
-   "maxW": 860
-  }
- },
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "Checklist.dc.html",
+    "Guided.dc.html",
+    "Plan.dc.html",
+    "Progress.dc.html",
+    "Settings.dc.html",
+    "PilotDeadlift.dc.html",
+    "PilotLegPress.dc.html",
+    "GuidedNoWeight.dc.html",
+    "TodayPast.dc.html",
+    "TodayPaused.dc.html",
+    "TodaySmall.dc.html",
+    "GuidedSmall.dc.html",
+    "TodayLargeText.dc.html",
+    "GuidedLargeText.dc.html"
+  ],
+  "pages": [],
+  "title": "Forme design proposals",
+  "v": 3
 }

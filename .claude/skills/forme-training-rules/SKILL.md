@@ -17,13 +17,14 @@ description: Forme's rules for training phases, the planned pause, weeks, dates,
 - Order: foundation, planned pause, strength building, progressive overload.
 - The user enters the programme start and pause dates. Never hard-code real dates in code, seed data, tests or docs: this repository is public. Use obviously invented dates in tests.
 - The pause ends only when the user resumes. Reaching the planned end date does not resume it.
-- A late resume moves later phases. It never shortens them or squeezes in missed sessions.
-- Paused dates are neutral: never "missed", and never part of a missed target.
-- The first seven dates from the actual resume date use foundation volume. Decide this from the session's date, never from the calendar week.
-- Counting the resume date as day 1: days 1–28 are phase 2, days 29–56 phase 3, day 57 onwards finished.
+- Paused dates are neutral: never "missed", and never part of a missed target. For a week with any paused date, show the count without "of three".
+- The phase 2 start date is its own field. Resuming suggests the resume date for it, the user may change it or leave it empty, and setting it never ends a pause.
+- A programme day is a date from the phase 2 start onwards that is not paused. Days 1–28 are phase 2, 29–56 phase 3, after that finished. A pause therefore moves later dates and never shortens a phase.
+- The seven dates from the actual resume date use foundation volume, whatever the phase. Decide this from the session's date, never from the calendar week.
 - A workout logged on a paused date is allowed. It uses foundation prescriptions and counts normally, but never ends the pause or moves any phase date.
-- After phase 3 the programme is finished: phase 3 prescriptions stay available, nothing restarts by itself, and a new start date keeps all history.
-- With no pause set, foundation continues until the user pauses or chooses to start phase 2. The lighter days apply only after a pause.
+- With no phase 2 start date, foundation continues. After 28 unpaused days of foundation, suggest phase 2; never start it.
+- After phase 3 the programme is finished: phase 3 prescriptions stay available and nothing restarts by itself.
+- Starting a new programme is not the same as editing dates. It adds a programme and keeps earlier ones with their pauses. A date belongs to the programme with the latest start on or before it. An open pause ends the day before the new programme starts.
 - Editing any programme date never deletes or rewrites logged history, including saved prescriptions.
 - Never raise a weight automatically.
 
@@ -34,7 +35,7 @@ description: Forme's rules for training phases, the planned pause, weeks, dates,
 - Creating a session saves a copy of its prescription. Always show a past session from that copy, never recalculated from today's dates. A backdated session uses the prescription for its own date under the dates in force when it is created.
 - The checklist and guided mode read and write the same session. Neither keeps its own copy.
 - Completing the same session twice changes nothing.
-- Missing weight means unknown, never zero.
+- Missing weight means unknown, never zero. Show the previous weight as a reference only: the entry starts empty, and finishing an exercise never saves the old value.
 
 ## Counts
 Derive every count from logs. Never store a counter.
@@ -53,10 +54,14 @@ Pick those the change can affect:
 - Midnight passing while a workout is open, and a time zone change.
 - Two templates on one date; the same template twice in one week.
 - Resuming early, on time and late; editing a pause that contains logged sessions.
-- Resuming midweek: days 7 and 8, 28 and 29, 56 and 57 from the resume date.
+- Resuming midweek: dates 7 and 8 after resuming, and programme days 28 and 29, 56 and 57.
+- Phase 2 starting before, on and after the resume date; a pause inside phase 2 or 3.
+- Foundation at 27 and 28 days, with and without a pause; starting a new programme during a pause.
 - Changing the start, pause or resume date after sessions exist: their prescriptions stay the same.
 - A paused-date workout: totals go up, phase dates do not move.
 - Marking a partial session complete: real logs stay, no new ones appear.
 - No start date set, and no pause set.
+- Finishing an exercise with no weight entered, when an earlier weight exists.
+- Completing the same workout twice, including at the same moment.
 - Undoing the only completed session on a date.
 - Process death halfway through a workout.

@@ -23,6 +23,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
       - run: node media-review/pilots/check.js
+      - run: node media-review/pilots/export-joints.js && git diff --exit-code app/src/testDebug/resources
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: forme-debug-apk

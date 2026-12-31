@@ -7,7 +7,7 @@ description: Accessibility rules and checks for Forme's Jetpack Compose screens.
 
 The app is used mid-workout: one hand, a quick glance, often tired. Accessible choices help every user here.
 
-Check the visual direction in `docs/PLAN.md` first. Until the owner has approved it, make proposals in `docs/design/`, not app screens.
+The visual direction and the date marks are in `docs/design/README.md`. Until the owner has approved the screens there, change the proposals, not app screens.
 
 ## Rules
 - **Touch:** targets are at least 48dp. "Complete & Next" and "Skip" must be hard to confuse.
@@ -22,7 +22,8 @@ Check the visual direction in `docs/PLAN.md` first. Until the owner has approved
 - **Focus:** after Complete & Next, move focus to the new exercise title.
 
 ## Checks
-1. Compose UI tests that find elements by role, state and label rather than test tags.
+For proposals, run `node docs/design/check.js`. For app screens:
+1. Compose UI tests, written with the screen, that find elements by role, state and label rather than test tags.
 2. Tests or previews at 100% and 200% font scale on a narrow width.
 3. Measured contrast for any new colour pair.
 4. On a phone: finish one full workout with TalkBack on, and run Accessibility Scanner.

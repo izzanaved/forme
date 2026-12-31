@@ -1,41 +1,49 @@
 # Forme plan
 
-Status: **architecture and plan approved with revisions on 31 December 2026.** The visual direction is not approved yet, so the full UI must not be built. Requirements live in [SPEC.md](SPEC.md).
+Status: **architecture and plan approved on 31 December 2026.** Milestone 1 is in progress: the revised designs and both animation pilots await approval. Requirements live in [SPEC.md](SPEC.md).
 
 ## Decisions made
 | Topic | Decision |
 |---|---|
+| Visual direction | Soft daylight, with larger type in guided workouts |
 | Pause | Start and end adjustable at any time; the user resumes explicitly |
-| Personal dates | Entered in Settings, never stored in this repository |
-| Animations | Original, drawn in code, each approved by the owner before it enters the app |
-| Android support | 8.0 (API 26) and newer; target Android 17 (API 37) |
-| Licence | MIT |
-| Phase length | Phases 2 and 3 are 28 days each, counted from the actual resume date |
-| Lighter return | Days 1 to 7 from the actual resume date, even midweek |
-| Workouts during the pause | Allowed at foundation volume; they count, but never end the pause or advance the programme |
-| Self-reported completion | Counts as completed and creates no exercise logs |
-| Past prescriptions | Saved with each session, so later date changes cannot alter them |
-| After phase 3 | A neutral finished state; workouts continue at phase 3 prescriptions until the user sets a new start date |
+| Phase 2 start | Its own date, set by the user, independent of the resume date |
+| Phase length | Phases 2 and 3 are 28 programme days each; paused dates do not count |
+| Lighter return | Seven consecutive dates from the actual resume date, even midweek |
+| No pause | Foundation continues until the user starts phase 2; suggested after four weeks, never forced |
+| Workouts during the pause | Foundation prescriptions; they count in history but never advance the programme |
+| After phase 3 | Workouts and history stay available; a new programme starts only when the user asks |
+| Past prescriptions and pauses | Kept as they were, even when dates change or a new programme starts |
+| Self-reported completion | Counts as completed, keeps real logs and creates none |
 | Skipped exercises | The workout is partial, unless the user marks it complete as self-reported |
-| Versions | Stable releases that are proven to build together, not the newest available |
+| Previous weights | Shown as a reference, never recorded by themselves |
+| Export and import | In the MVP: one versioned JSON file, validated, confirmed and restored in one transaction |
+| Animations | Original, drawn in code, with three separate gates: owner's style approval, qualified form review, Android check |
+| Leg press | The 45-degree sled, confirmed by the owner. No other variant |
+| Development | Test-driven from the start |
+| Personal dates | Entered in Settings, never stored in this repository |
+| Android support | 8.0 (API 26) and newer; target Android 17 (API 37) |
+| Versions | Stable Kotlin, Room 3 and Navigation 3, as long as they are proven to build together |
+| Licence | MIT |
 
 ## Contradictions resolved
 | Conflict | Resolution |
 |---|---|
-| The earlier plan ended the lighter week on a Sunday; the decision is seven days from resuming | Seven dates from the resume date. Weekly targets still run Monday to Sunday |
-| Programme position is frozen during the pause, yet workouts need a prescription | Paused workouts use foundation prescriptions |
-| Only the phase was saved with a session, which cannot preserve a prescription if dates or seed content change | Save the prescription itself with the session |
-| A self-reported workout has no exercise detail, but history shows exercises | Show the saved prescription as "planned", labelled self-reported, never as done |
-| Export and import conflicts with "no backup" and with keeping the MVP scope | Evaluated below and not built. The spec still says no backup |
-| "Prefer stable, proven versions" against Room 3 and Navigation 3 | Kept, with reasons below |
-| Pilots must exist before approval, yet nothing unapproved may enter the app | Pilots live in `media-review/`. The APK contains none |
+| Phases were counted from the resume date, but phase 2 now has its own start date | Count from the phase 2 start date. Resuming only suggests a date |
+| The lighter return is tied to resuming, but phase 2 might start later | The seven dates always follow the resume date. If phase 2 starts later, foundation applies until then anyway |
+| Phase 2 lasts 28 days, but a pause could fall inside phase 2 or 3 | Paused dates are not programme days, so nothing is shortened |
+| One set of date settings cannot keep an old pause once a new programme starts | Programmes and pauses are their own records, one pause per programme |
+| "One of three this week" during a pause reads like a missed target | Show the count without a target for any week with a paused date |
+| Paused workouts need a prescription although the programme is frozen | They use foundation prescriptions |
+| A self-reported workout has no exercise detail, but history shows exercises | Show the saved prescription as "planned", never as done |
+| Nothing unapproved may enter the app, yet pilots must be checked on Android first | Pilots are in the debug build only, behind a separate "Forme pilots" icon. The release app contains none |
+| The design prefilled last time's weight | The field starts empty, with "Last time" beside it |
+| The spec ruled out backup, but export and import is approved | Cloud backup stays off; the manual file is in the MVP |
 
 ## Open decisions
-1. **Visual direction:** A or B, from the [design proposals](design/README.md).
-2. **Animation pilots:** approve, or say what looks wrong. Which leg press does the owner's gym have: a 45-degree sled or a seated machine?
-3. **Export and import:** include it in the MVP or not.
-4. **Form reviewer:** can anyone with training or physiotherapy experience check the animations? Until then the register says no qualified review.
-5. **No pause set:** the spec assumes a pause between phases 1 and 2. Assumed here: foundation continues until the user pauses or chooses to start phase 2, and the seven lighter days apply only after a pause.
+1. **Approve the revised designs**, or say what to change. See the [design proposals](design/README.md).
+2. **Approve the style of both pilots**, or say what looks wrong.
+3. **Name a qualified form reviewer**, such as a physiotherapist or certified trainer. Until both pilots pass that review, no other animation is made and the app uses text guidance. Milestones 2 to 4 do not depend on it.
 
 ## Architecture
 One Gradle module, three layers:
@@ -59,7 +67,7 @@ Dependencies are passed through constructors from one application container. A d
 
 These versions were built and tested together on 31 December 2026: debug and minified release APKs, a Room 3 database that is closed and reopened, and a Navigation 3 screen. The exact list is in `gradle/libs.versions.toml`. Navigation keys must not be `private`, or restoring them fails.
 
-**Considered and rejected:** Flutter or React Native (no benefit for Android only), DataStore (a second store), Hilt (see above), a charting library (one simple line chart), and video clips (licensing, size, and rights to publish them here).
+**Considered and rejected:** Android cloud backup (breaks the local-only rule), copying the raw database file as a backup (ties it to one schema version), Flutter or React Native (no benefit for Android only), DataStore (a second store), Hilt (see above), a charting library (one simple line chart), and video clips (licensing, size, and rights to publish them here).
 
 ## Data model
 | Entity | Key fields |
@@ -67,15 +75,18 @@ These versions were built and tested together on 31 December 2026: debug and min
 | Exercise | stable text ID, name, muscle/type, equipment, load type (per hand, displayed load, none), instructions, cues |
 | WorkoutTemplate | ID, name, order |
 | TemplateExercise | template, exercise, position, section, sets, reps or time |
-| WorkoutSession | ID, local date, template, phase at creation, status, self-reported flag |
+| Programme | ID, start date, optional phase 2 start date |
+| Pause | ID, programme, start, planned end, actual resume date; one per programme |
+| WorkoutSession | ID, local date, template, programme if any, programme state at creation, status, self-reported flag |
 | SessionPrescription | session, exercise, position, section, sets, reps or time, as shown when the session was created |
 | ExerciseLog | session, exercise, state (done or skipped), optional weight in kg |
-| Settings | tracking depth, programme start, pause start, planned pause end, actual resume date |
+| Settings | tracking depth, whether the phase 2 suggestion was dismissed |
 
 - One log per exercise per session, enforced by the database.
 - One session per template per date, so completing twice cannot create a duplicate.
 - Exercises without a log are not done, or unknown if the session is self-reported.
 - SessionPrescription is written once, in the same transaction as the session. Date changes and seed updates never touch it.
+- A date belongs to the programme with the latest start on or before it. Starting a new programme while paused ends that pause the day before.
 - A backdated session gets the prescription for its date under the programme dates in force when it is created.
 - All totals are calculated from logs.
 - Android cloud backup and device transfer are both off.
@@ -83,73 +94,77 @@ These versions were built and tested together on 31 December 2026: debug and min
 The detailed date, pause and counting rules are in the [`forme-training-rules`](../.claude/skills/forme-training-rules/SKILL.md) skill.
 
 ## Programme states
-| State | Dates | Prescription |
+Checked in this order. A **programme day** is a date from the phase 2 start onwards that is not paused, counted from 1.
+
+| State | When | Prescription |
 |---|---|---|
-| Not started | No start date, or before it | Foundation; workouts can be browsed |
-| Foundation | From the start date until the pause, or until the user starts phase 2 | Two sets, 10–15 minutes of cardio |
+| Not started | No start date, or before it | Foundation; workouts can be browsed and logged |
 | Paused | From the pause start until the user resumes, even past the planned end | Foundation |
-| Strength building, lighter | Days 1–7 from the actual resume date | Foundation |
-| Strength building | Days 8–28 | As listed |
-| Progressive overload | Days 29–56 | As listed, with progression guidance |
-| Finished | Day 57 onwards | Same as progressive overload |
+| Finished | After programme day 56 | Same as progressive overload |
+| Foundation | No phase 2 start date, or before it | Two sets, 10–15 minutes of cardio |
+| Strength building | Programme days 1–28 | As listed |
+| Progressive overload | Programme days 29–56 | As listed, with progression guidance |
 
-## Export and import: evaluation
-**Recommendation: include a small version, if the owner agrees.** The phone holds the only copy of the logs, so a lost phone loses everything.
+The seven dates from the actual resume date use the foundation prescription in every phase, and the phase name stays the same.
 
-- One JSON file with a format version. Android's own file picker chooses where it goes, so there is no permission, network access or new dependency.
-- Import checks the whole file first, shows what it contains, asks for confirmation, then replaces everything in one transaction. A bad file changes nothing. There is no merging.
-- Import brings back logs, saved prescriptions and settings, not exercise content.
-- The file is not encrypted, and the user must remember to export. The app says both.
-- If approved, it belongs in milestone 4, once the data model has settled.
-
-Alternatives: Android cloud backup breaks the local-only rule. Copying the raw database file is less code, but it ties the file to one schema version and is harder to check safely.
+## Export and import
+- One JSON file with a format version, saved and opened with Android's own file picker. No permission, network access or new dependency.
+- It holds programmes, pauses, sessions, saved prescriptions, exercise logs and settings, not exercise content.
+- Import checks the whole file, shows what it contains, asks for confirmation, then replaces everything in one transaction. There is no merging. A damaged file, an unknown exercise or a newer format version changes nothing.
+- The app says that the file is not encrypted.
 
 ## Screens
 Bottom navigation: **Today, Plan, Progress, Settings.** Today opens a workout checklist, which opens guided mode. Both edit the same session. Before a start date is set, Today offers to set one and still lets the user browse the workouts.
 
-Visual direction: two proposals await the owner's decision. See [design/README.md](design/README.md).
+The approved direction and its rules are in [design/README.md](design/README.md).
 
 ## Exercise media
 Figures are drawn in Compose from a small set of joint positions per exercise. That keeps them sharp at every size, small, offline and free of third-party rights.
 
-1. Validate two pilots: the dumbbell Romanian deadlift (free weight) and the leg press (machine). Priorities, in order: anatomical accuracy, correct equipment, one consistent faceless style.
-2. The owner approves both, or we rethink the approach. No other animation is started before that.
-3. Produce the rest in batches of up to five, each with form references.
-4. The owner approves each one in [the register](EXERCISE_MEDIA.md).
-5. Only approved animations enter the app.
+1. Validate two pilots: the dumbbell Romanian deadlift (free weight) and the 45-degree leg press (machine). Priorities, in order: anatomical accuracy, correct equipment, one consistent faceless style.
+2. Each pilot passes three separate gates, recorded in [the register](EXERCISE_MEDIA.md): the owner approves the style, a qualified person reviews the form, and it is checked on an Android phone. Automated geometry checks support these gates and replace none of them.
+3. No other animation is started until both pilots have passed. Then produce the rest in batches of up to five, through the same gates.
+4. Only animations that passed all three enter the release app.
 
-**Main risk:** drawing 21 exercises that show form accurately, especially on machines. If the pilots are not clear enough, commissioned artwork is the alternative. The pilots are prototyped as web drawings; drawing the same shapes in Compose is still to be proven, and is the first step of milestone 5.
+**Main risk:** drawing 21 exercises that show form accurately, especially on machines. If the pilots are not clear enough, commissioned artwork is the alternative. Drawing them natively is no longer a risk: both pilots already run in Compose, and tests keep them matched to the drawings under review.
 
 ## Milestones
-Each ends with something the owner can check.
+Each ends with something the owner can check. A milestone is complete only when its tests were written first and pass in CI, together with everything before it.
 
-| # | Milestone | Done when |
-|---|---|---|
-| 0 | Technical setup | The minimal app builds with the versions above, tests run in CI, and an APK installs on the owner's phone |
-| 1 | **Design and pilot approval** | The owner has approved the visual direction for Today, workout checklist, guided exercise, Progress and Settings, and both animation pilots |
-| 2 | Programme rules and storage | Dates, phases, pause, prescriptions and logging work and are tested, without finished screens |
-| 3 | Today, Plan, checklist and guided mode | Both views share one session; partial workouts survive a restart; backdating works |
-| 4 | Progress and Settings | Calendar, totals, optional weights and date editing work, plus export and import if approved |
-| 5 | Remaining animations | Every animation is approved, or listed as a gap |
-| 6 | Release | Signed APK, update test, accessibility pass and airplane-mode check complete |
+| # | Milestone | Done when | Tests first |
+|---|---|---|---|
+| 0 | Technical setup | The minimal app builds with the versions above, tests run in CI, and an APK installs on the owner's phone | Room 3 and Navigation 3 compatibility |
+| 1 | **Design and pilot approval** | The owner has approved the revised designs and the style of both pilots, and both have been checked on the owner's phone in the debug app | Native pilots: geometry, timing, pause, replay, reduced motion, accessibility |
+| 2 | Programme rules and storage | Dates, phases, pause, prescriptions and logging work without finished screens | Phases and dates; pause and resume; completion and session state; totals; weights; database rules and migrations |
+| 3 | Today, Plan, checklist and guided mode | Both views share one session; partial workouts survive a restart; backdating works | Screen tests with each screen; duplicate completion; process death; missing weight |
+| 4 | Progress, Settings, export and import | Calendar, totals, optional weights, date editing and restore work | Changing dates with history present; invalid, damaged and newer files; export then import gives identical data |
+| 5 | Remaining animations | Every animation has passed its three gates, or is listed as a gap | Joint ranges and contact points for each exercise |
+| 6 | Release | Signed APK, update test, accessibility pass and airplane-mode check complete | Update from the previous version keeps every row |
 
-Nothing from milestone 3 onwards starts before milestone 1 is approved.
+Milestone 3 does not start before milestone 1 is approved. Qualified review of the pilots is needed before milestone 5, not before milestones 2 to 4.
 
 ## Testing
+Work in small red, green, refactor steps: write a failing test, see it fail for the right reason, make it pass with the simplest code, then tidy. Not needed for build files, docs and theme values.
+
 | What | How | Where |
 |---|---|---|
 | Date, phase, pause and count rules | JUnit | Any machine and CI |
-| Database, transactions and migrations | Room tests with Robolectric | Any machine and CI |
+| Database, transactions, migrations, export and import | Room tests with Robolectric | Any machine and CI |
 | Screens, large text and semantics | Compose UI tests with Robolectric | Any machine and CI |
+| Pilot geometry | `media-review/pilots/check.js` and native tests | Any machine and CI |
+| Mockup contrast, touch targets and overflow | `docs/design/check.js` | Any machine with Playwright |
 | Database on a real SQLite engine | Instrumented tests | Emulator or phone |
 | Force-close, airplane mode, TalkBack, app update | Manual checklist | The owner's phone |
+| Exercise form | A qualified person's review | n/a |
 
-Each acceptance criterion in the spec needs at least one test or a named manual check before release.
+The edge cases to cover are listed in the [`forme-training-rules`](../.claude/skills/forme-training-rules/SKILL.md) and [`forme-room-safety`](../.claude/skills/forme-room-safety/SKILL.md) skills. Each acceptance criterion in the spec needs at least one test or a named manual check before release.
 
 ## Release checklist
 - [ ] All tests pass on the release commit
 - [ ] R8 is on and the release build itself was tested
-- [ ] The manifest has no internet permission, and backup is off
+- [ ] The manifest has no internet permission, and cloud backup is off
+- [ ] The release APK has no pilot or unapproved animation
+- [ ] Exporting, reinstalling and importing on a phone brings everything back
 - [ ] Version code increased
 - [ ] Updating from the previous APK keeps logs
 - [ ] Airplane-mode walkthrough finished
@@ -158,9 +173,9 @@ Each acceptance criterion in the spec needs at least one test or a named manual 
 - [ ] APK size recorded
 - [ ] APK signed with the permanent key, and the key backed up outside this repository
 
-Losing the signing key means future versions cannot update the installed app, and uninstalling to replace it erases the logs.
+Losing the signing key means future versions cannot update the installed app, and uninstalling to replace it erases any logs that were not exported.
 
 ## Simplifications
-- One module, one database, one pause.
+- One module, one database, one pause per programme.
 - No dependency injection framework, no networking library, no charting library.
 - English only and light theme only for the MVP, because the spec asks for neither translation nor dark mode.
