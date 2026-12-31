@@ -1,6 +1,6 @@
 # Forme plan
 
-Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestone 2 is in progress. Requirements live in [SPEC.md](SPEC.md).
+Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestone 2 is done and milestone 3 is in progress. Requirements live in [SPEC.md](SPEC.md).
 
 ## Decisions made
 | Topic | Decision |
@@ -53,7 +53,7 @@ Status: **milestone 1 approved on 31 December 2026**, apart from the owner's pho
 One Gradle module, three layers:
 
 - **Domain:** plain Kotlin with no Android imports. Phase, week, prescription and progress rules are pure functions that take dates and logs. Most tests live here.
-- **Data:** Room database and repositories. Seed content is bundled with the app.
+- **Data:** Room database and repositories. The exercises and workouts are fixed content in code.
 - **UI:** Compose screens with one ViewModel per screen, observing the database.
 
 Dependencies are passed through constructors from one application container. A dependency injection framework would add build cost without solving a problem this app has.
@@ -69,31 +69,27 @@ Dependencies are passed through constructors from one application container. A d
 | `java.time` | Built in from API 26 | Proper local dates with no library | Rules out Android 7 and older |
 | Settings in Room | n/a | One store, one transaction boundary | Slightly more code than DataStore |
 
-These versions were built and tested together on 31 December 2026: debug and minified release APKs, a Room 3 database that is closed and reopened, and a Navigation 3 screen. The exact list is in `gradle/libs.versions.toml`. Navigation keys must not be `private`, or restoring them fails.
+These versions were built and tested together on 31 December 2026: debug and minified release APKs, a Room 3 database that is closed and reopened (now covered by the real database's tests), and a Navigation 3 screen. The exact list is in `gradle/libs.versions.toml`. Navigation keys must not be `private`, or restoring them fails.
 
 **Considered and rejected:** Android cloud backup (breaks the local-only rule), copying the raw database file as a backup (ties it to one schema version), Flutter or React Native (no benefit for Android only), DataStore (a second store), Hilt (see above), a charting library (one simple line chart), and video clips (licensing, size, and rights to publish them here).
 
 ## Data model
-| Entity | Key fields |
+| Table | Key fields |
 |---|---|
-| Exercise | stable text ID, name, muscle/type, equipment, load type (per hand, displayed load, none), instructions, cues |
-| WorkoutTemplate | ID, name, order |
-| TemplateExercise | template, exercise, position, section, sets, reps or time |
-| Programme | ID, start date, optional phase 2 start date |
-| Pause | ID, programme, start, planned end, actual resume date; one per programme |
-| WorkoutSession | ID, local date, template, programme if any, programme state at creation, status, self-reported flag |
-| SessionPrescription | session, exercise, position, section, sets, reps or time, as shown when the session was created |
-| ExerciseLog | session, exercise, state (done or skipped), optional weight in kg |
-| Settings | tracking depth, whether the phase 2 suggestion was dismissed |
+| programme | ID, start date (unique), optional phase 2 start, its one pause (start, planned end, actual resume date), whether the phase 2 suggestion was dismissed |
+| session | ID, local date, workout, programme if any, programme state and lighter flag at creation, status, self-reported flag |
+| session_exercise | session, exercise, position, section, sets, amount and unit as planned, then state (not done, done, skipped) and optional weight in kg |
+| settings | tracking depth |
 
-- One log per exercise per session, enforced by the database.
-- One session per template per date, so completing twice cannot create a duplicate.
-- Exercises without a log are not done, or unknown if the session is self-reported.
-- SessionPrescription is written once, in the same transaction as the session. Date changes and seed updates never touch it.
-- A date belongs to the programme with the latest start on or before it. Starting a new programme while paused ends that pause the day before.
-- A backdated session gets the prescription for its date under the programme dates in force when it is created.
-- All totals are calculated from logs.
-- Android cloud backup and device transfer are both off.
+- One row per exercise per session, and one session per workout per date, both enforced by the database. Completing twice cannot create a duplicate.
+- The planned columns are written once, in the same transaction as the session. No query can change them; only the state and weight can.
+- A self-reported workout keeps its exercises as "not done" unless they were really logged.
+- A date belongs to the programme with the latest start on or before it. A new programme therefore ends an open pause without rewriting it.
+- A backdated session gets the plan for its date under the programme dates in force when it is created.
+- Removing a tick keeps the weight, so a wrong tap loses nothing. Only done exercises count in the weight history.
+- All totals are calculated from logs. Android cloud backup and device transfer are both off.
+
+**Simpler than first planned, with the same behaviour:** exercises and workouts are fixed content, so they live in code (`Catalogue`) instead of seeded tables, and there is nothing to seed twice or duplicate. The pause sits in its programme's row because each has only one. The plan and the log of an exercise share a row because they always exist together. Stored exercise and workout IDs are pinned by a test and must never change.
 
 The detailed date, pause and counting rules are in the [`forme-training-rules`](../.claude/skills/forme-training-rules/SKILL.md) skill.
 

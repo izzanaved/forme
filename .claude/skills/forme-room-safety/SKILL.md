@@ -16,8 +16,8 @@ The phone holds the only copy of the user's history, and the only backup is a fi
 - A session and its saved prescription are written in the same transaction. After that the prescription is read-only: no date change, new programme, seed update or migration may recalculate it.
 - Programmes and pauses are rows, not settings. Starting a new programme adds rows and never overwrites old ones.
 - Enforce uniqueness with database constraints, not only UI checks.
-- Seed exercises and templates by stable text ID, using an upsert. Running the seed twice changes nothing. Never use insert-or-replace on a table that logs refer to: replacing deletes the row first and can cascade into history.
-- Do not cascade deletes from exercises or templates into logs.
+- Exercises and workouts are code, in `Catalogue`. Their IDs are stored with history: never change or remove one, even if an exercise is retired.
+- For every new version, add a test to `SchemaTest` that starts from each released schema. CI fails if the committed schemas don't match the code.
 - Keep Android cloud backup and device transfer rules consistent with the spec's local-only decision. Check the manifest and both extraction-rule formats.
 
 ## Export and import

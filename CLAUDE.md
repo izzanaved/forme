@@ -2,7 +2,7 @@
 
 Personal, offline-first Android workout app. `docs/SPEC.md` is the source of truth, `docs/PLAN.md` holds decisions and milestones.
 
-**Current state: milestone 2, programme rules and storage.** The designs, calendar, illustration style and both pilots are approved; build screens from `docs/design/`. The owner does the phone checks. Follow the milestones in `docs/PLAN.md` in order, one small tested step at a time. Update this paragraph when that changes.
+**Current state: milestone 3, Today, Plan, checklist and guided mode.** Milestone 2 (programme rules and storage) is done. The designs, calendar, illustration style and both pilots are approved; build screens from `docs/design/`. The owner does the phone checks. Follow the milestones in `docs/PLAN.md` in order, one small tested step at a time. Update this paragraph when that changes.
 
 ## How to work
 1. **Look first.** Read the relevant code, spec section and plan before proposing anything.

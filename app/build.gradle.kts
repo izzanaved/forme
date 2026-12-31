@@ -71,6 +71,11 @@ android {
     }
 }
 
+// Every released database version keeps its exported schema in git, for migration tests.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
@@ -82,6 +87,7 @@ dependencies {
     implementation(libs.navigation3.ui)
     implementation(libs.serialization.core)
     implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
@@ -89,6 +95,4 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.compose.ui.test.junit4)
-    // Used by the compatibility test until the real database exists.
-    kspTest(libs.room.compiler)
 }
