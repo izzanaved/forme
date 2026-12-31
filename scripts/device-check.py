@@ -47,10 +47,17 @@ def find(text, seconds=40):
     sys.exit(f"FAILED: never saw {text!r}. On screen: {[words(n) for n in seen if words(n)]}")
 
 
-def tap(text):
-    time.sleep(0.6)  # the guided screen ignores taps in its first moments
-    left, top, right, bottom = map(int, re.findall(r"\d+", find(text).get("bounds")))
-    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+def tap(text, then):
+    """Taps, then waits for what should appear. A freshly started emulator can lose a tap, so it tries again."""
+    for _ in range(4):
+        time.sleep(0.6)  # the guided screen ignores taps in its first moments
+        left, top, right, bottom = map(int, re.findall(r"\d+", find(text).get("bounds")))
+        shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+        end = time.time() + 10
+        while time.time() < end:
+            if any(then in words(node) for node in nodes()):
+                return
+    find(then, 0.1)
 
 
 def launch():
@@ -72,21 +79,17 @@ old, new = sys.argv[1:]
 adb("uninstall", APP, check=False)
 adb("install", old)
 launch()
-tap("Start Day 1")
-tap("Continue: Easy cardio")
-find("1 of 9")
-tap("Complete & Next")
-find("2 of 9")
+tap("Start Day 1", "Continue: Easy cardio")
+tap("Continue: Easy cardio", "1 of 9")
+tap("Complete & Next", "2 of 9")
 shell(f"am force-stop {APP}")
 
 adb("install", "-r", new)
 launch()
-tap("Continue Day 1")
-find("Day 1, 1 of 9 done")
+tap("Continue Day 1", "Day 1, 1 of 9 done")
 passed("an update keeps the workout logged in the old version")
 
-tap("Continue: ")
-find("2 of 9")
+tap("Continue: ", "2 of 9")
 before = pid()
 shell("input keyevent KEYCODE_HOME")
 for _ in range(30):
@@ -99,12 +102,10 @@ else:
 launch()
 find("2 of 9")
 assert pid() != before
-tap("Complete & Next")
-find("3 of 9")
+tap("Complete & Next", "3 of 9")
 passed("after Android kills the app, the same exercise is open and logging goes on")
 
 shell(f"am force-stop {APP}")
 launch()
-tap("Continue Day 1")
-find("Day 1, 2 of 9 done")
+tap("Continue Day 1", "Day 1, 2 of 9 done")
 passed("a force-stop loses nothing")

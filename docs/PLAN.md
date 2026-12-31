@@ -147,6 +147,8 @@ Each ends with something the owner can check. A milestone is complete only when 
 Milestones 2 to 4 come first, so animations have a finished screen to live in. The phone check of the pilots does not hold up other work, but is needed before release.
 
 ## Testing
+Commit failing tests separately, before the code that makes them pass, so the order can be checked in the history. Push them together, so `main` stays green.
+
 Work in small red, green, refactor steps: write a failing test, see it fail for the right reason, make it pass with the simplest code, then tidy. Not needed for build files, docs and theme values.
 
 | What | How | Where |
@@ -154,10 +156,10 @@ Work in small red, green, refactor steps: write a failing test, see it fail for 
 | Date, phase, pause and count rules | JUnit | Any machine and CI |
 | Database, transactions, migrations, export and import | Room tests with Robolectric | Any machine and CI |
 | Screens, large text and semantics | Compose UI tests with Robolectric | Any machine and CI |
-| How screens look | `ScreenshotTest` draws every screen at normal, small and 200% text into `app/build/screens`; a person looks at them | Any machine |
+| How screens look | `ScreenshotTest` draws every screen at normal, small and 200% text into `app/build/screens`; a person looks at them. Nothing compares them automatically, so a changed look is only noticed by looking | Any machine |
 | Pilot geometry | `media-review/pilots/check.js` and native tests | Any machine and CI |
 | Mockup contrast, touch targets and overflow | `docs/design/check.js` | Any machine with Playwright |
-| Database on a real SQLite engine | Instrumented tests | Emulator or phone |
+| App update, killed process and force-stop | `scripts/device-check.py`, which installs the first usable version, logs an exercise and updates it | Emulator in the Device workflow |
 | Force-close, airplane mode, TalkBack, app update | Manual checklist | The owner's phone |
 | Exercise form | References and geometry checks; the owner may ask their gym trainer | Recorded in the media register |
 

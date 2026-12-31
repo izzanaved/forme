@@ -199,8 +199,8 @@ private fun FinishedCard(session: Session, onEdit: () -> Unit) {
         Text(Catalogue.workout(session.workoutId).name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
         if (session.selfReported) Text("Planned for that day. You didn’t tick every exercise.", style = MaterialTheme.typography.bodySmall)
         session.entries.drop(1).dropLast(1).forEach { entry ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(Catalogue.exercise(entry.planned.exerciseId).name, Modifier.weight(1f))
+            FlowRow(Modifier.fillMaxWidth().padding(vertical = 5.dp), Arrangement.SpaceBetween) {
+                Text(Catalogue.exercise(entry.planned.exerciseId).name, Modifier.padding(end = 12.dp))
                 Text(entryText(entry, session.selfReported))
             }
         }

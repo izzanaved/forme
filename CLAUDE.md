@@ -48,6 +48,7 @@ Installed third-party skills are unmodified copies. These rules win over them:
 - No animation enters the app without recorded references, passing geometry checks and the owner's visual approval. Drafts may be in the debug source set only. Nothing is released before the owner's phone check.
 - Never claim or imply professional form validation. Flag uncertain movements and use text guidance for them.
 - Rest guidance stays visible whatever the tracking mode.
+- Commit failing tests before the code that makes them pass, and push them together.
 - A milestone is not complete until its tests pass in CI.
 - Never use destructive database migration.
 - Never commit media whose licence does not allow redistribution.
