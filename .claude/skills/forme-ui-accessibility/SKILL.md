@@ -7,7 +7,7 @@ description: Accessibility rules and checks for Forme's Jetpack Compose screens.
 
 The app is used mid-workout: one hand, a quick glance, often tired. Accessible choices help every user here.
 
-The visual direction and the date marks are in `docs/design/README.md`. Until the owner has approved the screens there, change the proposals, not app screens.
+The visual direction and the date marks are in `docs/design/README.md`. The owner approved them on 31 December 2026: build from them, and ask before departing from them.
 
 ## Rules
 - **Touch:** targets are at least 48dp. "Complete & Next" and "Skip" must be hard to confuse.

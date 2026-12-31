@@ -4,7 +4,7 @@ A calm, beginner-friendly Android workout companion for a three-phase strength p
 
 Forme works fully offline. It has no account, cloud sync, analytics, notifications or AI.
 
-> **Status: early setup.** A minimal app builds, but it has no workouts yet. The revised design and two animation pilots are awaiting approval.
+> **Status: early setup.** A minimal app builds, but it has no workouts yet. The design is approved and the programme rules and storage are being built.
 
 ## What it will do
 
@@ -26,7 +26,7 @@ Logs will stay on your phone. Uninstalling the app or changing phones will erase
 
 ## Safety
 
-Forme is not medical advice. Stop if you feel sharp pain, dizziness or anything unusual.
+Forme is not medical advice, and no professional has reviewed its exercise demonstrations. They are based on published exercise guides. If you are unsure about a movement, ask a trainer. Stop if you feel sharp pain, dizziness or anything unusual.
 
 ## Documents
 
@@ -47,7 +47,7 @@ You need JDK 17 or newer and the Android SDK with platform 37.1. Android Studio 
 ./gradlew assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The debug app also adds a "Forme pilots" icon, which shows draft animations for review. They are not exercise guidance. To run the tests:
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The debug app also adds a "Forme pilots" icon, which shows animations before they are part of the app. To run the tests:
 
 ```bash
 ./gradlew testDebugUnitTest

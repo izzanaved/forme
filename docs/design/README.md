@@ -1,12 +1,13 @@
 # Design
 
-Status: **direction approved, revised screens awaiting the owner's approval.** Do not build app screens from these yet. All dates and numbers shown are invented.
+Status: **approved by the owner on 31 December 2026**: the Soft daylight screens, the calendar, the illustration style and both animation pilots. Build the app screens from these. All dates and numbers shown are invented.
 
 ## Decision
 31 December 2026: the owner chose **Soft daylight**, with the larger type of the second proposal (Colour block) in guided workouts. The Colour block screens are only in the git history now.
 
 - Soft pastel panels, rounded cards and faceless figures. Figtree type.
 - The demonstration takes about 40% of a guided screen, and less on short phones so the first step stays visible.
+- Rest guidance is always shown under the sets and reps, whether or not weight tracking is on.
 - Weight entry appears only when weight tracking is on. It starts empty, with the last weight beside it as a reference.
 
 **Dates use one cell design in Today and Progress.** The owner kept the original calendar with large filled date cells (31 December 2026). Icons and outlines are added to those cells and never replace the fill, so no state relies on colour alone.

@@ -2,7 +2,7 @@
 
 Personal, offline-first Android workout app. `docs/SPEC.md` is the source of truth, `docs/PLAN.md` holds decisions and milestones.
 
-**Current state: milestone 1, awaiting approval.** The plan and the visual direction are approved. The revised screens and both animation pilots are not yet, so do not build the full UI. Do not start other animations until both pilots have passed all three gates in `docs/EXERCISE_MEDIA.md`. Update this paragraph when that changes.
+**Current state: milestone 2, programme rules and storage.** The designs, calendar, illustration style and both pilots are approved; build screens from `docs/design/`. The owner does the phone checks. Follow the milestones in `docs/PLAN.md` in order, one small tested step at a time. Update this paragraph when that changes.
 
 ## How to work
 1. **Look first.** Read the relevant code, spec section and plan before proposing anything.
@@ -45,7 +45,9 @@ Installed third-party skills are unmodified copies. These rules win over them:
 
 ## Hard rules
 - This repository is public. Never commit the owner's real schedule, pause dates, health details, logs, signing keys or passwords.
-- No animation or illustration enters the release app before the owner's style approval, a qualified form review and an Android check are all recorded. Drafts may be in the debug source set only.
+- No animation enters the app without recorded references, passing geometry checks and the owner's visual approval. Drafts may be in the debug source set only. Nothing is released before the owner's phone check.
+- Never claim or imply professional form validation. Flag uncertain movements and use text guidance for them.
+- Rest guidance stays visible whatever the tracking mode.
 - A milestone is not complete until its tests pass in CI.
 - Never use destructive database migration.
 - Never commit media whose licence does not allow redistribution.
@@ -56,7 +58,7 @@ Installed third-party skills are unmodified copies. These rules win over them:
 - After changing `figure.js`: change the native copy in `app/src/debug/`, then run `node media-review/pilots/export-joints.js` so the native tests compare against it
 - Designs: `python3 docs/design/build.py`, then `node docs/design/check.js`
 
-Lint suggests renaming `mipmap-anydpi-v26`. Don't: the build then fails to find the icon.
+One lint warning is expected (`ObsoleteSdkInt` for `mipmap-anydpi-v26`). Don't follow its advice: the build then fails to find the icon. The reason is in `docs/PLAN.md`. Treat any other warning as new.
 
 ## Environment
 Claude's cloud sessions have had no hardware acceleration, so do not count on an emulator there. Use local tests, and ask the owner to run phone checks. Never report a phone check as done unless someone did it.

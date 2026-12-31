@@ -35,6 +35,7 @@ description: Forme's rules for training phases, the planned pause, weeks, dates,
 - Creating a session saves a copy of its prescription. Always show a past session from that copy, never recalculated from today's dates. A backdated session uses the prescription for its own date under the dates in force when it is created.
 - The checklist and guided mode read and write the same session. Neither keeps its own copy.
 - Completing the same session twice changes nothing.
+- Rest guidance is shown for every strength and core exercise, whatever the tracking mode.
 - Missing weight means unknown, never zero. Show the previous weight as a reference only: the entry starts empty, and finishing an exercise never saves the old value.
 
 ## Counts

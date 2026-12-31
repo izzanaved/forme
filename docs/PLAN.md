@@ -1,6 +1,6 @@
 # Forme plan
 
-Status: **architecture and plan approved on 31 December 2026.** Milestone 1 is in progress: the revised designs and both animation pilots await approval. Requirements live in [SPEC.md](SPEC.md).
+Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestone 2 is in progress. Requirements live in [SPEC.md](SPEC.md).
 
 ## Decisions made
 | Topic | Decision |
@@ -18,7 +18,10 @@ Status: **architecture and plan approved on 31 December 2026.** Milestone 1 is i
 | Skipped exercises | The workout is partial, unless the user marks it complete as self-reported |
 | Previous weights | Shown as a reference, never recorded by themselves |
 | Export and import | In the MVP: one versioned JSON file, validated, confirmed and restored in one transaction |
-| Animations | Original, drawn in code, with three separate gates: owner's style approval, qualified form review, Android check |
+| Animations | Original, drawn in code. Each needs reliable references, geometry checks and the owner's visual approval before entering the app, and a phone check before release |
+| Form review | No professional review is required or claimed. The owner asks their gym trainer when needed. Movements that cannot be verified well enough stay as text |
+| Rest guidance | Always visible, whatever the tracking mode |
+| Phone checks | Done by the owner |
 | Leg press | The 45-degree sled, confirmed by the owner. No other variant |
 | Development | Test-driven from the start |
 | Personal dates | Entered in Settings, never stored in this repository |
@@ -38,12 +41,13 @@ Status: **architecture and plan approved on 31 December 2026.** Milestone 1 is i
 | A self-reported workout has no exercise detail, but history shows exercises | Show the saved prescription as "planned", never as done |
 | Nothing unapproved may enter the app, yet pilots must be checked on Android first | Pilots are in the debug build only, behind a separate "Forme pilots" icon. The release app contains none |
 | The design prefilled last time's weight | The field starts empty, with "Last time" beside it |
+| A professional form review was required, but the owner chose to go on without one | References, geometry checks and a confidence note for every movement. Nothing claims professional validation |
+| Rest guidance was hidden when weight tracking was on | It has its own line in both modes |
 | The spec ruled out backup, but export and import is approved | Cloud backup stays off; the manual file is in the MVP |
 
-## Open decisions
-1. **Approve the revised designs**, or say what to change. See the [design proposals](design/README.md).
-2. **Approve the style of both pilots**, or say what looks wrong.
-3. **Name a qualified form reviewer**, such as a physiotherapist or certified trainer. Until both pilots pass that review, no other animation is made and the app uses text guidance. Milestones 2 to 4 do not depend on it.
+## Open items
+1. **The owner's phone check of both pilots** in the debug app: smooth loop, pause, replay, "Remove animations" and airplane mode.
+2. **Visual approval of each new animation**, batch by batch. The approval on 31 December covers the shared style and the two pilots.
 
 ## Architecture
 One Gradle module, three layers:
@@ -122,9 +126,12 @@ The approved direction and its rules are in [design/README.md](design/README.md)
 Figures are drawn in Compose from a small set of joint positions per exercise. That keeps them sharp at every size, small, offline and free of third-party rights.
 
 1. Validate two pilots: the dumbbell Romanian deadlift (free weight) and the 45-degree leg press (machine). Priorities, in order: anatomical accuracy, correct equipment, one consistent faceless style.
-2. Each pilot passes three separate gates, recorded in [the register](EXERCISE_MEDIA.md): the owner approves the style, a qualified person reviews the form, and it is checked on an Android phone. Automated geometry checks support these gates and replace none of them.
-3. No other animation is started until both pilots have passed. Then produce the rest in batches of up to five, through the same gates.
-4. Only animations that passed all three enter the release app.
+2. The owner approved both pilots and the shared style on 31 December 2026.
+3. Produce the rest in batches of up to five. For each one: find reliable references, write its joint ranges and contact points as checks, draw it, and record how sure we are in [the register](EXERCISE_MEDIA.md).
+4. A movement that the references do not settle, or that cannot be drawn clearly, is marked uncertain and stays as text guidance.
+5. The owner approves each batch visually before it enters the app, and checks it on a phone before release. Any question about form goes to the owner, who can ask their gym trainer.
+
+Nothing here is professional form validation. Automated checks catch impossible poses, not poor technique.
 
 **Main risk:** drawing 21 exercises that show form accurately, especially on machines. If the pilots are not clear enough, commissioned artwork is the alternative. Drawing them natively is no longer a risk: both pilots already run in Compose, and tests keep them matched to the drawings under review.
 
@@ -134,14 +141,14 @@ Each ends with something the owner can check. A milestone is complete only when 
 | # | Milestone | Done when | Tests first |
 |---|---|---|---|
 | 0 | Technical setup | The minimal app builds with the versions above, tests run in CI, and an APK installs on the owner's phone | Room 3 and Navigation 3 compatibility |
-| 1 | **Design and pilot approval** | The owner has approved the revised designs and the style of both pilots, and both have been checked on the owner's phone in the debug app | Native pilots: geometry, timing, pause, replay, reduced motion, accessibility |
+| 1 | **Design and pilot approval** | Approved by the owner on 31 December 2026. Still open: the owner's phone check of both pilots in the debug app | Native pilots: geometry, timing, pause, replay, reduced motion, accessibility |
 | 2 | Programme rules and storage | Dates, phases, pause, prescriptions and logging work without finished screens | Phases and dates; pause and resume; completion and session state; totals; weights; database rules and migrations |
 | 3 | Today, Plan, checklist and guided mode | Both views share one session; partial workouts survive a restart; backdating works | Screen tests with each screen; duplicate completion; process death; missing weight |
 | 4 | Progress, Settings, export and import | Calendar, totals, optional weights, date editing and restore work | Changing dates with history present; invalid, damaged and newer files; export then import gives identical data |
-| 5 | Remaining animations | Every animation has passed its three gates, or is listed as a gap | Joint ranges and contact points for each exercise |
+| 5 | Remaining animations | Every animation has references, passing checks and the owner's approval, or is listed as text only | Joint ranges and contact points for each exercise |
 | 6 | Release | Signed APK, update test, accessibility pass and airplane-mode check complete | Update from the previous version keeps every row |
 
-Milestone 3 does not start before milestone 1 is approved. Qualified review of the pilots is needed before milestone 5, not before milestones 2 to 4.
+Milestones 2 to 4 come first, so animations have a finished screen to live in. The phone check of the pilots does not hold up other work, but is needed before release.
 
 ## Testing
 Work in small red, green, refactor steps: write a failing test, see it fail for the right reason, make it pass with the simplest code, then tidy. Not needed for build files, docs and theme values.
@@ -155,15 +162,21 @@ Work in small red, green, refactor steps: write a failing test, see it fail for 
 | Mockup contrast, touch targets and overflow | `docs/design/check.js` | Any machine with Playwright |
 | Database on a real SQLite engine | Instrumented tests | Emulator or phone |
 | Force-close, airplane mode, TalkBack, app update | Manual checklist | The owner's phone |
-| Exercise form | A qualified person's review | n/a |
+| Exercise form | References and geometry checks; the owner may ask their gym trainer | Recorded in the media register |
 
 The edge cases to cover are listed in the [`forme-training-rules`](../.claude/skills/forme-training-rules/SKILL.md) and [`forme-room-safety`](../.claude/skills/forme-room-safety/SKILL.md) skills. Each acceptance criterion in the spec needs at least one test or a named manual check before release.
 
+## Known lint warning
+`./gradlew lintDebug` reports one warning, `ObsoleteSdkInt`: the folder `mipmap-anydpi-v26` is unnecessary because the app needs Android 8 (API 26) anyway.
+
+It is left alone on purpose. Renaming the folder as suggested was tried, and the build then failed to find the launcher icon. The folder name has no effect on users. The warning is not suppressed, so it stays visible if a later Android Gradle Plugin fixes the cause. Any other warning is new and needs attention.
+
 ## Release checklist
+- [ ] Lint reports nothing beyond the known warning
 - [ ] All tests pass on the release commit
 - [ ] R8 is on and the release build itself was tested
 - [ ] The manifest has no internet permission, and cloud backup is off
-- [ ] The release APK has no pilot or unapproved animation
+- [ ] The release APK has no unapproved animation, and nothing claims professional form validation
 - [ ] Exporting, reinstalling and importing on a phone brings everything back
 - [ ] Version code increased
 - [ ] Updating from the previous APK keeps logs
