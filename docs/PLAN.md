@@ -165,6 +165,9 @@ Work in small red, green, refactor steps: write a failing test, see it fail for 
 
 The edge cases to cover are listed in the [`forme-training-rules`](../.claude/skills/forme-training-rules/SKILL.md) and [`forme-room-safety`](../.claude/skills/forme-room-safety/SKILL.md) skills. Each acceptance criterion in the spec needs at least one test or a named manual check before release.
 
+## Known limit: test builds can't update each other
+Every CI run signs `forme-debug-apk` with a new throwaway key, so Android refuses to install one over another. Uninstalling the old one first erases its workouts. The Device workflow builds both versions with one key, so it proves that the data survives an update, not that two downloaded builds can update each other. Until there is one lasting key, kept outside the repository, don't rely on a CI build for real workout history.
+
 ## Known lint warning
 `./gradlew lintDebug` reports one warning, `ObsoleteSdkInt`: the folder `mipmap-anydpi-v26` is unnecessary because the app needs Android 8 (API 26) anyway.
 

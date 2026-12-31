@@ -2,7 +2,7 @@
 name: Device
 on:
   push:
-    branches: [main, device-check]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
