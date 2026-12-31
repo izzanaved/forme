@@ -6,7 +6,7 @@ import java.time.LocalDate
 data class Span(val state: ProgrammeState, val start: LocalDate?, val end: LocalDate?)
 
 /** The whole programme as dates. An open pause is expected to last until its planned end, or at least through [today]. */
-fun timeline(programme: Programme, today: LocalDate): List<Span> {
+fun timeline(programme: Programme, today: LocalDate, next: LocalDate? = null): List<Span> {
     val pause = programme.pause
     val resumed = pause?.let { it.resumed ?: maxOf(it.plannedEnd, today).plusDays(1) }
     val expected = programme.copy(pause = pause?.copy(resumed = resumed))

@@ -162,4 +162,35 @@ class ProgrammeTest {
         assertEquals(DateProblem.ResumedInFuture, problem(Programme(1, start, pause = Pause(day(10), day(20), day(101)))))
         assertEquals(DateProblem.Phase2BeforeStart, problem(Programme(1, start, phase2Start = day(0))))
     }
+
+    @Test
+    fun `a scheduled programme does not become the current one before it starts`() {
+        val today = LocalDate.of(2023, 3, 15)
+        val old = Programme(1, today.minusDays(300))
+        val current = Programme(2, today.minusDays(40))
+        val scheduled = Programme(3, today.plusDays(20))
+        val all = listOf(old, current, scheduled)
+        assertEquals(current, currentProgramme(all, today))
+        assertEquals(scheduled, scheduledProgramme(all, today))
+        assertEquals(scheduled, currentProgramme(all, today.plusDays(20)))
+        assertNull(scheduledProgramme(all, today.plusDays(20)))
+        assertEquals("the only programme can be edited before it starts", scheduled, currentProgramme(listOf(scheduled), today))
+        assertNull(scheduledProgramme(listOf(scheduled), today))
+        assertNull(currentProgramme(emptyList(), today))
+    }
+
+    @Test
+    fun `the current programme must keep starting between its neighbours`() {
+        val today = LocalDate.of(2023, 3, 15)
+        val old = Programme(1, today.minusDays(300))
+        val current = Programme(2, today.minusDays(40))
+        val scheduled = Programme(3, today.plusDays(20))
+        val all = listOf(old, current, scheduled)
+        assertNull(dateProblem(current.copy(start = today.minusDays(50)), all, today))
+        assertNull(dateProblem(current.copy(pause = Pause(today.minusDays(5), today, resumed = today)), all, today))
+        assertEquals(DateProblem.StartNotAfterPreviousProgramme, dateProblem(current.copy(start = old.start), all, today))
+        assertEquals(DateProblem.StartNotBeforeNextProgramme, dateProblem(current.copy(start = scheduled.start), all, today))
+        assertEquals(DateProblem.StartNotAfterPreviousProgramme, dateProblem(scheduled.copy(start = current.start), all, today))
+        assertEquals(DateProblem.StartNotAfterPreviousProgramme, dateProblem(Programme(0, scheduled.start), all, today))
+    }
 }

@@ -81,3 +81,9 @@ fun weightHistory(exerciseId: String, sessions: List<Session>): List<LoggedWeigh
 /** For reference only. Never save it as the weight of another day. */
 fun previousWeight(exerciseId: String, before: LocalDate, sessions: List<Session>): LoggedWeight? =
     weightHistory(exerciseId, sessions).lastOrNull { it.date < before }
+
+/** A line under "This week". Without a [session] it offers the workout on the selected date. */
+data class WeekLine(val workout: Workout, val session: Session?)
+
+/** What to list for the week of [date], leaving out the workouts already shown in full as [shown]. */
+fun weekLines(date: LocalDate, sessions: List<Session>, shown: Set<String>): List<WeekLine> = emptyList()

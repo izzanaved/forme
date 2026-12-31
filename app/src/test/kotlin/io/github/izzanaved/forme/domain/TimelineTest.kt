@@ -57,4 +57,13 @@ class TimelineTest {
         assertEquals(day(25), pauseEnd(today = 25))
         assertEquals(Span(Foundation, day(20), null), timeline(programme, day(12))[2])
     }
+
+    @Test
+    fun `a scheduled programme ends the current one`() {
+        assertEquals(listOf(Span(Foundation, day(0), day(49))), timeline(started, day(40), next = day(50)))
+        assertEquals(
+            listOf(Span(Foundation, day(0), day(27)), Span(StrengthBuilding, day(28), day(49))),
+            timeline(started.copy(phase2Start = day(28)), day(40), next = day(50)),
+        )
+    }
 }

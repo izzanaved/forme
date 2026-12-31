@@ -118,5 +118,6 @@ val DateProblem.message: String
         DateProblem.PauseEndsBeforeItStarts -> "The pause ends before it starts."
         DateProblem.ResumedBeforePause -> "Resume at least one day after the pause starts. To skip the pause, clear its dates in Settings."
         DateProblem.ResumedInFuture -> "You can’t resume on a future date. Come back on the day."
+        DateProblem.StartNotBeforeNextProgramme -> "Choose a date before your next programme starts."
         DateProblem.Phase2BeforeStart -> "Strength building can’t start before the programme."
     }

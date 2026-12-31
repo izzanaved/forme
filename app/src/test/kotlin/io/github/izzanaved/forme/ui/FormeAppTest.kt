@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -24,8 +25,12 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
+import androidx.room3.executeSQL
+import androidx.room3.useWriterConnection
 import io.github.izzanaved.forme.data.FormeDatabase
 import io.github.izzanaved.forme.data.TrainingRepository
+import io.github.izzanaved.forme.data.failOn
+import io.github.izzanaved.forme.data.stopFailing
 import io.github.izzanaved.forme.domain.ExerciseState
 import io.github.izzanaved.forme.domain.Pause
 import io.github.izzanaved.forme.domain.Programme
@@ -250,20 +255,178 @@ class FormeAppTest {
         see("Leg press")
         wait("weight field") { exists(hasSetTextAction()) }
         compose.onNode(hasSetTextAction()).performTextInput("42,5")
+        tap("Complete & Next")
         saved("42.5 kg") { it.last().entries[1].weightKg == 42.5 }
     }
 
-    @Test
-    fun `an impossible weight is explained and not saved`() {
+    private fun legPress() {
         trackWeight()
         given { open(today, "day-2") }
         show()
         tap("Continue Day 2")
         tap(hasText("Leg press"))
         wait("weight field") { exists(hasSetTextAction()) }
-        compose.onNode(hasSetTextAction()).performTextInput("5000")
+    }
+
+    @Test
+    fun `an impossible weight is never saved in part and stops completion`() {
+        legPress()
+        "5000".forEach {
+            compose.onNode(hasSetTextAction()).performTextInput("$it")
+            compose.waitForIdle()
+        }
         see("Enter a weight up to 1000 kg")
+        tap("Complete & Next")
+        see("2 of 9")
+        Thread.sleep(200)
         assertNull(sessions().single().entries[1].weightKg)
+        assertEquals(ExerciseState.NotDone, sessions().single().entries[1].state)
+    }
+
+    @Test
+    fun `a weight is kept when the user leaves right after typing it`() {
+        legPress()
+        compose.onNode(hasSetTextAction()).performTextInput("40")
+        tapIcon("Close and return to the checklist")
+        saved("40 kg") { it.single().entries[1].weightKg == 40.0 }
+        assertEquals(ExerciseState.NotDone, sessions().single().entries[1].state)
+        tap(hasText("Leg press"))
+        wait("weight field") { exists(hasSetTextAction() and hasText("40")) }
+        compose.onNode(hasSetTextAction()).performTextInput("0")
+        tapIcon("Previous exercise")
+        saved("400 kg") { it.single().entries[1].weightKg == 400.0 }
+    }
+
+    @Test
+    fun `a failed save is explained and the exercise stays open`() {
+        legPress()
+        runBlocking { db.failOn("UPDATE OF state ON session_exercise") }
+        compose.onNode(hasSetTextAction()).performTextInput("40")
+        tap("Complete & Next")
+        see("That wasn’t saved. Please try again.")
+        see("2 of 9")
+        assertNull(sessions().single().entries[1].weightKg)
+        runBlocking { db.stopFailing() }
+        tap("Complete & Next")
+        see("3 of 9")
+        assertEquals(40.0, sessions().single().entries[1].weightKg)
+    }
+
+    @Test
+    fun `tapping twice quickly completes one exercise`() {
+        show()
+        tap("Start Day 1")
+        tap("Continue: Easy cardio")
+        see("1 of 9")
+        compose.mainClock.advanceTimeBy(1_000)
+        val button = hasText("Complete & Next") and hasClickAction()
+        compose.onNode(button).performClick()
+        wait("the first is done") { sessions().single().entries[0].state == ExerciseState.Done }
+        compose.onNode(button).performClick()
+        see("2 of 9")
+        Thread.sleep(200)
+        compose.waitForIdle()
+        assertEquals(1, sessions().single().entries.count { it.state == ExerciseState.Done })
+        see("2 of 9")
+    }
+
+    @Test
+    fun `undoing twice quickly is harmless`() {
+        given { markComplete(today, "day-1") }
+        show()
+        tap("Edit this workout")
+        wait("undo") { exists(hasText("Undo completion")) }
+        val session = sessions().single()
+        compose.runOnIdle { repeat(3) { model.undoFinish(session) } }
+        see("Start Day 1")
+        assertTrue(!exists(hasText("That wasn’t saved. Please try again.")))
+    }
+
+    @Test
+    fun `a workout can be logged weeks and months back`() {
+        show()
+        repeat(5) { tapIcon("Previous week") }
+        see("Wednesday 8 February")
+        tapIcon("Thursday 9 February")
+        tap("Mark as done")
+        tap("Yes, mark it done")
+        see("Completed, marked by you")
+        assertEquals(LocalDate.of(2023, 2, 9), sessions().single().date)
+        tapIcon("Next week")
+        see("Thursday 16 February")
+        tap("Back to today")
+        see("Today")
+        assertTrue("there is nothing to log in later weeks", !exists(hasContentDescription("Next week") and isEnabled()))
+    }
+
+    @Test
+    fun `an unfinished workout from another day opens that day`() {
+        given {
+            markComplete(today.minusDays(2), "day-1")
+            setState(open(today.minusDays(1), "day-3"), "warm-up", ExerciseState.Done)
+        }
+        show()
+        tap(hasText("In progress") and hasText("Back and shoulders"))
+        see("Day 3, 1 of 9 done")
+        see("Tuesday 14 March")
+        tapIcon("Back")
+        tap(hasText("Back and shoulders") and !hasText("In progress"))
+        see("Start Day 3")
+        assertEquals("looking starts nothing", 2, sessions().size)
+    }
+
+    @Test
+    fun `a workout with every exercise skipped can be discarded`() {
+        given {
+            val id = open(today, "day-1")
+            sessions.first().single().entries.forEach { setState(id, it.planned.exerciseId, ExerciseState.Skipped) }
+        }
+        show()
+        tap("Continue Day 1")
+        see("You skipped every exercise", substring = true)
+        tap("Discard workout")
+        tap("Yes, discard it")
+        see("Start Day 1")
+        assertEquals(emptyList<Session>(), sessions())
+    }
+
+    @Test
+    fun `a scheduled programme leaves the current one in charge until it starts`() {
+        programme { copy(pause = Pause(today.minusDays(10), today.minusDays(1))) }
+        given { startProgramme(today.plusDays(30)) }
+        show()
+        tap("Resume programme")
+        see("Back from")
+        tap("Save")
+        see("Strength building, week 1 of 4, lighter return")
+        val (current, scheduled) = runBlocking { repository.programmes.first() }
+        assertEquals(today, current.pause!!.resumed)
+        assertEquals(null, scheduled.pause)
+        tab("Settings")
+        see(shortDate(current.start))
+        tap(hasText("Next programme"))
+        tapIcon("Clear starts on")
+        tap("Save")
+        wait("cancelled") { runBlocking { repository.programmes.first().size } == 1 }
+    }
+
+    @Test
+    fun `Today moves on at midnight while the app stays open`() {
+        show()
+        wait("Wednesday") { exists(hasContentDescription("Wednesday 15 March, today")) }
+        today = today.plusDays(1)
+        compose.mainClock.advanceTimeBy(61_000)
+        wait("Thursday") { exists(hasContentDescription("Thursday 16 March, today")) }
+    }
+
+    @Test
+    fun `a database that cannot be read says so and can be tried again`() {
+        runBlocking { db.useWriterConnection { it.executeSQL("ALTER TABLE settings RENAME TO hidden") } }
+        show()
+        see("Forme couldn’t open your workouts.")
+        runBlocking { db.useWriterConnection { it.executeSQL("ALTER TABLE hidden RENAME TO settings") } }
+        tap("Try again")
+        see("Start Day 1")
     }
 
     @Test

@@ -86,6 +86,18 @@ class TrainingRepository(private val db: FormeDatabase, private val today: () ->
         require(dao.setWeight(sessionId, exerciseId, weightKg) == 1) { "$exerciseId is not in session $sessionId" }
     }
 
+    /** Ticks an exercise and saves its weight together, or neither. */
+    suspend fun complete(sessionId: Long, exerciseId: String, weightKg: Double?) {
+        setWeight(sessionId, exerciseId, weightKg)
+        setState(sessionId, exerciseId, ExerciseState.Done)
+    }
+
+    /** Removes an unfinished session in which nothing was done. */
+    suspend fun discard(sessionId: Long): Unit = TODO()
+
+    /** Removes a programme that has not started yet. */
+    suspend fun cancelScheduled(programmeId: Long): Unit = TODO()
+
     /** Does nothing when no exercise was done. */
     suspend fun finish(sessionId: Long) = db.withWriteTransaction {
         val session = stored(sessionId)

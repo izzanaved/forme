@@ -30,7 +30,7 @@ data class Position(
     val programme: Programme? = null,
 )
 
-enum class DateProblem { StartNotAfterPreviousProgramme, PauseBeforeStart, PauseEndsBeforeItStarts, ResumedBeforePause, ResumedInFuture, Phase2BeforeStart }
+enum class DateProblem { StartNotAfterPreviousProgramme, PauseBeforeStart, PauseEndsBeforeItStarts, ResumedBeforePause, ResumedInFuture, Phase2BeforeStart, StartNotBeforeNextProgramme }
 
 private const val PHASE_DAYS = 28
 private const val LIGHTER_DAYS = 7L
@@ -88,3 +88,9 @@ fun dateProblem(programme: Programme, earlier: List<Programme>, today: LocalDate
         else -> null
     }
 }
+
+/** The programme that [today] belongs to, or the first one when none has started. */
+fun currentProgramme(programmes: List<Programme>, today: LocalDate): Programme? = programmes.lastOrNull()
+
+/** A programme scheduled to follow the current one. */
+fun scheduledProgramme(programmes: List<Programme>, today: LocalDate): Programme? = null

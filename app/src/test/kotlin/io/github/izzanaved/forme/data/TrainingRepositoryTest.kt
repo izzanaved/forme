@@ -294,4 +294,73 @@ class TrainingRepositoryTest {
             runBlocking { repository.setState(id, "hammer-curl", Done) }
         }
     }
+
+    @Test
+    fun `an exercise and its weight are saved together or not at all`() = runBlocking {
+        val id = repository.open(today, "day-2")
+        repository.setWeight(id, "leg-press", 30.0)
+        db.failOn("UPDATE OF state ON session_exercise")
+        assertTrue(runCatching { repository.complete(id, "leg-press", 40.0) }.isFailure)
+        assertEquals(30.0, only().entries[1].weightKg)
+        assertEquals(NotDone, only().entries[1].state)
+        db.stopFailing()
+        repository.complete(id, "leg-press", 40.0)
+        assertEquals(40.0, only().entries[1].weightKg)
+        assertEquals(Done, only().entries[1].state)
+        assertTrue(runCatching { repository.complete(id, "leg-press", 5000.0) }.isFailure)
+        assertEquals(40.0, only().entries[1].weightKg)
+    }
+
+    @Test
+    fun `a session is created with its whole plan or not at all`() = runBlocking {
+        db.failOn("INSERT ON session_exercise")
+        assertTrue(runCatching { repository.open(today, "day-1") }.isFailure)
+        assertTrue(runCatching { repository.markComplete(today, "day-1") }.isFailure)
+        assertEquals(emptyList<Session>(), sessions())
+        db.stopFailing()
+        assertEquals(repository.open(today, "day-1"), only().id)
+    }
+
+    @Test
+    fun `undoing the same workout twice is harmless`() = runBlocking {
+        val id = repository.markComplete(today, "day-1")
+        List(4) { async(Dispatchers.IO) { repository.undoFinish(id) } }.awaitAll()
+        assertEquals(emptyList<Session>(), sessions())
+        val real = repository.open(today, "day-1")
+        repository.setState(real, "warm-up", Done)
+        repository.finish(real)
+        List(4) { async(Dispatchers.IO) { repository.undoFinish(real) } }.awaitAll()
+        assertEquals(mapOf("warm-up" to Done), only().states())
+    }
+
+    @Test
+    fun `only an unfinished session with nothing done can be discarded`() = runBlocking {
+        val id = repository.open(today, "day-1")
+        only().entries.forEach { repository.setState(id, it.planned.exerciseId, Skipped) }
+        repository.setState(id, "warm-up", Done)
+        assertTrue(runCatching { repository.discard(id) }.isFailure)
+        repository.setState(id, "warm-up", Skipped)
+        repository.discard(id)
+        repository.discard(id)
+        assertEquals(emptyList<Session>(), sessions())
+        val finished = repository.markComplete(today, "day-1")
+        assertTrue(runCatching { repository.discard(finished) }.isFailure)
+        assertEquals(1, sessions().size)
+    }
+
+    @Test
+    fun `the paused programme can still be resumed when a later one is scheduled`() = runBlocking {
+        repository.startProgramme(today.minusDays(40))
+        val paused = programme().copy(pause = Pause(today.minusDays(9), today))
+        repository.edit(paused)
+        assertNull(repository.startProgramme(today.plusDays(30)))
+        assertNull(repository.edit(paused.copy(pause = paused.pause!!.copy(resumed = today))))
+        val (current, scheduled) = repository.programmes.first()
+        assertEquals(today, current.pause!!.resumed)
+        assertNull(repository.edit(scheduled.copy(start = today.plusDays(31))))
+        repository.cancelScheduled(scheduled.id)
+        repository.cancelScheduled(scheduled.id)
+        assertEquals(listOf(current), repository.programmes.first())
+        assertTrue("a programme that has started stays", runCatching { repository.cancelScheduled(current.id) }.isFailure)
+    }
 }
