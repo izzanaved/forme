@@ -29,6 +29,7 @@ def enlarge(html):
     return re.sub(r'font: (\d+) (\d+)px', lambda m: f'font: {m[1]} {big(int(m[2]))}px', html)
 
 def page(file, title, body, logic='return {};', state='', methods='', w=390, h=844, bg=BG, fig=False, scale=1, extra=False):
+    body = re.sub(r'(<[^>]*?")  +', r'\1 ', body)  # the canvas saves single spaces between attributes
     if scale == 2: body = enlarge(body)
     base = 28 if scale == 2 else 16
     p = {'$preview': {'width': w, 'height': h}}
