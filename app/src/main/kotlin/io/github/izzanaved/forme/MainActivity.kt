@@ -1,58 +1,47 @@
 package io.github.izzanaved.forme
 
+import android.app.Application
+import android.graphics.Color
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import androidx.activity.viewModels
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.izzanaved.forme.data.FormeDatabase
+import io.github.izzanaved.forme.data.TrainingRepository
+import io.github.izzanaved.forme.ui.FormeApp
+import io.github.izzanaved.forme.ui.TrainingModel
+import java.time.LocalDate
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+
+/** Creates the few objects that live as long as the app. */
+class FormeApplication : Application() {
+    val writes = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    val repository by lazy { TrainingRepository(FormeDatabase.open(this), LocalDate::now) }
+}
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            MaterialTheme {
-                SetupScreen()
+    private val model: TrainingModel by viewModels {
+        viewModelFactory {
+            initializer {
+                val app = application as FormeApplication
+                TrainingModel(app.repository, app.writes, LocalDate::now)
             }
         }
     }
-}
 
-/** Proves the app installs and runs. Replaced once the design is approved. */
-@Composable
-fun SetupScreen(modifier: Modifier = Modifier) {
-    Scaffold(modifier) { insets ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(insets)
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineLarge,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                text = stringResource(R.string.setup_message),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // The app is always light, so the status bar icons are always dark.
+        enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
+        // "Remove animations" in Android's accessibility settings sets this scale to 0.
+        val reducedMotion = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        setContent { FormeApp(model, reducedMotion) }
     }
 }

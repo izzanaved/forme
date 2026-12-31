@@ -1,9 +1,9 @@
 package io.github.izzanaved.forme.pilots
 
 import android.provider.Settings
-import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,7 +21,7 @@ class PilotReviewActivityTest {
         Settings.Global.putFloat(RuntimeEnvironment.getApplication().contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         Robolectric.buildActivity(PilotReviewActivity::class.java).use {
             it.setup()
-            compose.onAllNodesWithText("Play").assertCountEquals(2)
+            compose.onAllNodesWithContentDescription("Play").assertCountEquals(2)
         }
     }
 }

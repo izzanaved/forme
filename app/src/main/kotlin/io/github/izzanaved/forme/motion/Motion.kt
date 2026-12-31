@@ -1,24 +1,31 @@
-package io.github.izzanaved.forme.pilots
+package io.github.izzanaved.forme.motion
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import kotlin.math.PI
 import kotlin.math.cos
 
-/** A pilot under review. Debug builds only: see docs/EXERCISE_MEDIA.md. */
-enum class Pilot(val title: String, val description: String, val phases: List<String>, internal val frame: Rect) {
+/** Demonstrations the owner has approved. Anything else must stay out: see docs/EXERCISE_MEDIA.md. */
+enum class Motion(val exerciseId: String, val title: String, val description: String, val phases: List<String>, internal val frame: Rect) {
     RomanianDeadlift(
+        "dumbbell-romanian-deadlift",
         "Dumbbell Romanian deadlift",
         "Side view. A person stands holding dumbbells, pushes the hips back and lowers them close to the legs with a flat back, then stands up again.",
         listOf("Lower", "Stretch", "Stand", "Reset"),
         Rect(-105f, -312f, 140f, 10f),
     ),
     LegPress(
+        "leg-press",
         "Leg press",
         "Side view. A person lies back on a leg press, bends the knees as the sled comes down, then presses it away without locking the knees.",
         listOf("Lower", "Hold", "Press", "Reset"),
         Rect(-172f, -196f, 264f, 84f),
     ),
+    ;
+
+    companion object {
+        fun of(exerciseId: String): Motion? = entries.find { it.exerciseId == exerciseId }
+    }
 }
 
 const val LOOP_SECONDS = 5f
@@ -39,12 +46,12 @@ fun momentAt(seconds: Float): Moment {
     }
 }
 
-fun joints(pilot: Pilot, progress: Float): Map<String, Offset> = when (pilot) {
-    Pilot.RomanianDeadlift -> deadliftJoints(progress)
-    Pilot.LegPress -> legPressJoints(progress)
+fun joints(motion: Motion, progress: Float): Map<String, Offset> = when (motion) {
+    Motion.RomanianDeadlift -> deadliftJoints(progress)
+    Motion.LegPress -> legPressJoints(progress)
 }
 
-fun parts(pilot: Pilot, progress: Float): List<Part> = when (pilot) {
-    Pilot.RomanianDeadlift -> deadliftParts(progress)
-    Pilot.LegPress -> legPressParts(progress)
+fun parts(motion: Motion, progress: Float): List<Part> = when (motion) {
+    Motion.RomanianDeadlift -> deadliftParts(progress)
+    Motion.LegPress -> legPressParts(progress)
 }

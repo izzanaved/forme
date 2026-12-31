@@ -13,8 +13,8 @@ import io.github.izzanaved.forme.domain.Session
 import io.github.izzanaved.forme.domain.SessionStatus.Complete
 import io.github.izzanaved.forme.domain.SessionStatus.InProgress
 import io.github.izzanaved.forme.domain.SessionStatus.Partial
-import io.github.izzanaved.forme.domain.prescribe
 import io.github.izzanaved.forme.domain.positionOn
+import io.github.izzanaved.forme.domain.prescribe
 import io.github.izzanaved.forme.domain.weightHistory
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers

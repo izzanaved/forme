@@ -1,14 +1,14 @@
-package io.github.izzanaved.forme.pilots
+package io.github.izzanaved.forme.motion
 
 import androidx.compose.ui.geometry.Offset
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /** The native figure must match the reviewed prototype. Geometry only: this does not judge exercise form. */
-class PilotGeometryTest {
+class MotionGeometryTest {
     private val rows = checkNotNull(javaClass.getResource("/pilot-joints.txt")).readText().lines()
         .filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split(" ") }
-    private val ids = mapOf("romanian-deadlift" to Pilot.RomanianDeadlift, "leg-press" to Pilot.LegPress)
+    private val ids = mapOf("romanian-deadlift" to Motion.RomanianDeadlift, "leg-press" to Motion.LegPress)
 
     @Test
     fun `joints match the prototype through the whole movement`() {
@@ -34,11 +34,11 @@ class PilotGeometryTest {
     @Test
     fun `bones keep their length at 60 frames per second`() {
         val bones = listOf("ankle" to "knee", "knee" to "hip", "hip" to "shoulder", "shoulder" to "elbow", "elbow" to "wrist")
-        Pilot.entries.forEach { pilot ->
-            val frames = (0 until 300).map { joints(pilot, momentAt(it / 60f).progress) }
+        Motion.entries.forEach { motion ->
+            val frames = (0 until 300).map { joints(motion, momentAt(it / 60f).progress) }
             bones.forEach { (a, b) ->
                 val lengths = frames.map { (it.getValue(a) - it.getValue(b)).getDistance() }
-                assertEquals("$pilot $a to $b", lengths.min(), lengths.max(), 0.05f)
+                assertEquals("$motion $a to $b", lengths.min(), lengths.max(), 0.05f)
             }
         }
     }

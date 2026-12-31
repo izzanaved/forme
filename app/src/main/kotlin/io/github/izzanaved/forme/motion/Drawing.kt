@@ -1,4 +1,4 @@
-package io.github.izzanaved.forme.pilots
+package io.github.izzanaved.forme.motion
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect

@@ -3,7 +3,6 @@ package io.github.izzanaved.forme
 import android.Manifest
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -15,13 +14,13 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class SetupScreenTest {
+class MainActivityTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun `app starts and shows its name as a heading`() {
-        compose.onNode(hasText("Forme") and isHeading()).assertIsDisplayed()
+    fun `app starts on Today`() {
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Today") and isHeading()).fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test

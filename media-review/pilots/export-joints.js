@@ -9,4 +9,4 @@ for (const [id, ex] of Object.entries(EXERCISES)) for (const p of [0, .25, .5, .
   for (const n of names) if (j[n]) rows.push([id, n, p, j[n][0].toFixed(3), j[n][1].toFixed(3)].join(' '));
 }
 for (const s of [0, 1.1, 2.2, 2.4, 3.5, 4.4, 4.9, 6.1]) rows.push(['timing', 'progress', s, poseAt(s).p.toFixed(5), poseAt(s).phase].join(' '));
-fs.writeFileSync(path.join(__dirname, '../../app/src/testDebug/resources/pilot-joints.txt'), rows.join('\n') + '\n');
+fs.writeFileSync(path.join(__dirname, '../../app/src/test/resources/pilot-joints.txt'), rows.join('\n') + '\n');

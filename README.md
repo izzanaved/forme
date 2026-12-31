@@ -4,7 +4,7 @@ A calm, beginner-friendly Android workout companion for a three-phase strength p
 
 Forme works fully offline. It has no account, cloud sync, analytics, notifications or AI.
 
-> **Status: early setup.** A minimal app builds, but it has no workouts yet. The design is approved and the programme rules and storage are being built.
+> **Status: usable, not finished.** You can set a programme, follow and log workouts, and pause and resume. The calendar, weight history, and export and import come next. Two of 23 exercise entries have an animation; the rest have written steps. No professional has reviewed the exercise form.
 
 ## What it will do
 
@@ -55,4 +55,4 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The debug app
 
 ## Licence
 
-Forme is [MIT licensed](LICENSE). Third-party skills under `.claude/skills/` keep their own licences, listed in [SKILLS.md](SKILLS.md).
+Forme is [MIT licensed](LICENSE). The Figtree font is under the [SIL Open Font License](app/src/main/assets/figtree-licence.txt). Third-party skills under `.claude/skills/` keep their own licences, listed in [SKILLS.md](SKILLS.md).

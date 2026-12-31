@@ -1,6 +1,6 @@
 # Forme plan
 
-Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestone 2 is done and milestone 3 is in progress. Requirements live in [SPEC.md](SPEC.md).
+Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestones 2 and 3 are done. Milestone 4 is next. Requirements live in [SPEC.md](SPEC.md).
 
 ## Decisions made
 | Topic | Decision |
@@ -46,7 +46,7 @@ Status: **milestone 1 approved on 31 December 2026**, apart from the owner's pho
 | The spec ruled out backup, but export and import is approved | Cloud backup stays off; the manual file is in the MVP |
 
 ## Open items
-1. **The owner's phone check of both pilots** in the debug app: smooth loop, pause, replay, "Remove animations" and airplane mode.
+1. **The owner's phone check of both pilots** in the app: smooth loop, pause, replay, "Remove animations" and airplane mode.
 2. **Visual approval of each new animation**, batch by batch. The approval on 31 December covers the shared style and the two pilots.
 
 ## Architecture
@@ -54,7 +54,7 @@ One Gradle module, three layers:
 
 - **Domain:** plain Kotlin with no Android imports. Phase, week, prescription and progress rules are pure functions that take dates and logs. Most tests live here.
 - **Data:** Room database and repositories. The exercises and workouts are fixed content in code.
-- **UI:** Compose screens with one ViewModel per screen, observing the database.
+- **UI:** Compose screens that share one ViewModel, which observes the database. Every screen shows the same programme and sessions, so one per screen would only repeat it.
 
 Dependencies are passed through constructors from one application container. A dependency injection framework would add build cost without solving a problem this app has.
 
@@ -69,7 +69,7 @@ Dependencies are passed through constructors from one application container. A d
 | `java.time` | Built in from API 26 | Proper local dates with no library | Rules out Android 7 and older |
 | Settings in Room | n/a | One store, one transaction boundary | Slightly more code than DataStore |
 
-These versions were built and tested together on 31 December 2026: debug and minified release APKs, a Room 3 database that is closed and reopened (now covered by the real database's tests), and a Navigation 3 screen. The exact list is in `gradle/libs.versions.toml`. Navigation keys must not be `private`, or restoring them fails.
+These versions were built and tested together on 31 December 2026: debug and minified release APKs, a Room 3 database that is closed and reopened, and a Navigation 3 screen. The app's own tests now cover both. The exact list is in `gradle/libs.versions.toml`. Navigation keys must not be `private`, or restoring them fails.
 
 **Considered and rejected:** Android cloud backup (breaks the local-only rule), copying the raw database file as a backup (ties it to one schema version), Flutter or React Native (no benefit for Android only), DataStore (a second store), Hilt (see above), a charting library (one simple line chart), and video clips (licensing, size, and rights to publish them here).
 
@@ -139,8 +139,8 @@ Each ends with something the owner can check. A milestone is complete only when 
 | 0 | Technical setup | The minimal app builds with the versions above, tests run in CI, and an APK installs on the owner's phone | Room 3 and Navigation 3 compatibility |
 | 1 | **Design and pilot approval** | Approved by the owner on 31 December 2026. Still open: the owner's phone check of both pilots in the debug app | Native pilots: geometry, timing, pause, replay, reduced motion, accessibility |
 | 2 | Programme rules and storage | Dates, phases, pause, prescriptions and logging work without finished screens | Phases and dates; pause and resume; completion and session state; totals; weights; database rules and migrations |
-| 3 | Today, Plan, checklist and guided mode | Both views share one session; partial workouts survive a restart; backdating works | Screen tests with each screen; duplicate completion; process death; missing weight |
-| 4 | Progress, Settings, export and import | Calendar, totals, optional weights, date editing and restore work | Changing dates with history present; invalid, damaged and newer files; export then import gives identical data |
+| 3 | Today, Plan, checklist and guided mode | Both views share one session; partial workouts survive a restart; backdating works. The tracking choice and programme dates in Settings moved here from milestone 4, because Today depends on them | Screen tests with each screen; duplicate completion; process death; missing weight |
+| 4 | Progress, export and import | Calendar, totals, weight history and restore work | Changing dates with history present; invalid, damaged and newer files; export then import gives identical data |
 | 5 | Remaining animations | Every animation has references, passing checks and the owner's approval, or is listed as text only | Joint ranges and contact points for each exercise |
 | 6 | Release | Signed APK, update test, accessibility pass and airplane-mode check complete | Update from the previous version keeps every row |
 
@@ -154,6 +154,7 @@ Work in small red, green, refactor steps: write a failing test, see it fail for 
 | Date, phase, pause and count rules | JUnit | Any machine and CI |
 | Database, transactions, migrations, export and import | Room tests with Robolectric | Any machine and CI |
 | Screens, large text and semantics | Compose UI tests with Robolectric | Any machine and CI |
+| How screens look | `ScreenshotTest` draws every screen at normal, small and 200% text into `app/build/screens`; a person looks at them | Any machine |
 | Pilot geometry | `media-review/pilots/check.js` and native tests | Any machine and CI |
 | Mockup contrast, touch targets and overflow | `docs/design/check.js` | Any machine with Playwright |
 | Database on a real SQLite engine | Instrumented tests | Emulator or phone |
