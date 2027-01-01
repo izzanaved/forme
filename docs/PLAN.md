@@ -166,10 +166,10 @@ Work in small red, green, refactor steps: write a failing test, see it fail for 
 The edge cases to cover are listed in the [`forme-training-rules`](../.claude/skills/forme-training-rules/SKILL.md) and [`forme-room-safety`](../.claude/skills/forme-room-safety/SKILL.md) skills. Each acceptance criterion in the spec needs at least one test or a named manual check before release.
 
 ## The key for test builds
-Android only installs one build over another when both have the same key. CI signs `forme-debug-apk` with the key in the repository secret `TEST_KEYSTORE`. Without that secret, or in a pull request from a fork, it warns and uses a throwaway key; such a build can't update another one, and uninstalling erases the workouts.
+Android only installs one build over another when both have the same key. CI signs `forme-debug-apk` with the key in the repository secret `TEST_KEYSTORE`. A pull request from a fork has no access to it, so CI warns and uses a throwaway key; such a build can't update another one, and uninstalling erases the workouts.
 
 - The owner makes the key once with `scripts/make-test-key.sh` and keeps a copy in a password manager. GitHub never shows a secret again, and a lost key means uninstalling once more.
-- Each CI run shows the key's fingerprint in its summary. It must stay the same from build to build.
+- CI on `main` fails if the build is not signed with this key. Its public fingerprint is in `scripts/check-test-key.sh`.
 - The key is only for test builds. The release gets its own key in milestone 6, and is a separate app on the phone.
 
 ## Known lint warning
