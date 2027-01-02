@@ -49,6 +49,166 @@
       "x": 0,
       "y": 0
     },
+    "NewConfirm.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Confirm a new programme",
+      "w": 390,
+      "x": 2350,
+      "y": -2320
+    },
+    "NewDates.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Choose a date",
+      "w": 390,
+      "x": 1410,
+      "y": -3500
+    },
+    "NewGuided.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Guided exercise",
+      "w": 390,
+      "x": 2350,
+      "y": -3500
+    },
+    "NewGuidedDone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Guided, already done",
+      "w": 390,
+      "x": 2820,
+      "y": -3500
+    },
+    "NewGuidedLarge.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "200% text · Guided",
+      "w": 360,
+      "x": 4970,
+      "y": -3500
+    },
+    "NewGuidedSmall.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "title": "Small phone · Guided",
+      "w": 360,
+      "x": 3710,
+      "y": -3500
+    },
+    "NewManage.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Settings · Programme",
+      "w": 390,
+      "x": 1880,
+      "y": -2320
+    },
+    "NewMonths.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Choose a month or year",
+      "w": 390,
+      "x": 1880,
+      "y": -3500
+    },
+    "NewPilotDeadlift.dc.html": {
+      "h": 790,
+      "is_interactive": true,
+      "title": "Revised pilot 1",
+      "w": 640,
+      "x": 2820,
+      "y": -2320
+    },
+    "NewPilotLegPress.dc.html": {
+      "h": 790,
+      "is_interactive": true,
+      "title": "Revised pilot 2",
+      "w": 640,
+      "x": 3540,
+      "y": -2320
+    },
+    "NewPlan.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "title": "Plan",
+      "w": 390,
+      "x": 0,
+      "y": -2320
+    },
+    "NewPlanEarly.dc.html": {
+      "h": 1080,
+      "is_interactive": true,
+      "title": "Plan, no strength date yet",
+      "w": 390,
+      "x": 470,
+      "y": -2320
+    },
+    "NewPlanLarge.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "200% text · Plan",
+      "w": 360,
+      "x": 4550,
+      "y": -3500
+    },
+    "NewSettings.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Settings",
+      "w": 390,
+      "x": 1410,
+      "y": -2320
+    },
+    "NewTemplate.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "A workout opened from Plan",
+      "w": 390,
+      "x": 940,
+      "y": -2320
+    },
+    "NewToday.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Today",
+      "w": 390,
+      "x": 0,
+      "y": -3500
+    },
+    "NewTodayDone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Finished workouts, collapsed",
+      "w": 390,
+      "x": 470,
+      "y": -3500
+    },
+    "NewTodayLarge.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "200% text · Today",
+      "w": 360,
+      "x": 4130,
+      "y": -3500
+    },
+    "NewTodayOpen.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "One workout expanded",
+      "w": 390,
+      "x": 940,
+      "y": -3500
+    },
+    "NewTodaySmall.dc.html": {
+      "h": 640,
+      "is_interactive": true,
+      "title": "Small phone · Today",
+      "w": 360,
+      "x": 3290,
+      "y": -3500
+    },
     "PilotDeadlift.dc.html": {
       "h": 790,
       "is_interactive": true,
@@ -131,6 +291,7 @@
     "view": "canvas"
   },
   "noteOrder": [
+    "n",
     "a",
     "p",
     "b",
@@ -140,7 +301,7 @@
     "a": {
       "kind": "title1",
       "maxW": 2700,
-      "text": "Soft daylight",
+      "text": "Approved in milestone 1, for comparison",
       "w": 240,
       "x": 0,
       "y": -240
@@ -152,6 +313,14 @@
       "w": 240,
       "x": 1440,
       "y": 1110
+    },
+    "n": {
+      "kind": "title1",
+      "maxW": 5000,
+      "text": "Milestone 3.1 proposals, for approval",
+      "w": 240,
+      "x": 0,
+      "y": -3740
     },
     "p": {
       "kind": "title1",
@@ -171,6 +340,26 @@
     }
   },
   "order": [
+    "NewToday.dc.html",
+    "NewTodayDone.dc.html",
+    "NewTodayOpen.dc.html",
+    "NewDates.dc.html",
+    "NewMonths.dc.html",
+    "NewGuided.dc.html",
+    "NewGuidedDone.dc.html",
+    "NewPlan.dc.html",
+    "NewPlanEarly.dc.html",
+    "NewTemplate.dc.html",
+    "NewSettings.dc.html",
+    "NewManage.dc.html",
+    "NewConfirm.dc.html",
+    "NewPilotDeadlift.dc.html",
+    "NewPilotLegPress.dc.html",
+    "NewTodaySmall.dc.html",
+    "NewGuidedSmall.dc.html",
+    "NewTodayLarge.dc.html",
+    "NewPlanLarge.dc.html",
+    "NewGuidedLarge.dc.html",
     "Main.dc.html",
     "Checklist.dc.html",
     "Guided.dc.html",

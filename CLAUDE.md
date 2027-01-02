@@ -2,7 +2,7 @@
 
 Personal, offline-first Android workout app. `docs/SPEC.md` is the source of truth, `docs/PLAN.md` holds decisions and milestones.
 
-**Current state: milestone 4, Progress, export and import.** Milestones 2 (rules and storage) and 3 (Today, Plan, checklist, guided mode, programme settings) are done. The designs, calendar, illustration style and both pilots are approved; build screens from `docs/design/`. The owner does the phone checks. Follow the milestones in `docs/PLAN.md` in order, one small tested step at a time. Update this paragraph when that changes.
+**Current state: milestone 3.1, UAT fixes, proposed in `docs/plans/2027-01-02-milestone-3-1.md`.** Change no app code until the owner approves the plan, the new designs and the revised pilots. Milestone 4 (Progress, export and import) starts only after the owner's next UAT round. Milestones 2 (rules and storage) and 3 (Today, Plan, checklist, guided mode, programme settings) are done. The milestone 1 designs, calendar and pilots are approved. The owner does the phone checks. Follow the milestones in `docs/PLAN.md` in order, one small tested step at a time. Update this paragraph when that changes.
 
 ## How to work
 1. **Look first.** Read the relevant code, spec section and plan before proposing anything.
@@ -57,7 +57,7 @@ Installed third-party skills are unmodified copies. These rules win over them:
 - Everything CI runs: `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease`
 - Form checks for the pilots: `node media-review/pilots/check.js`
 - After changing `figure.js`: change the native copy in `app/src/main/kotlin/.../motion/`, then run `node media-review/pilots/export-joints.js` so the native tests compare against it
-- Designs: `python3 docs/design/build.py`, then `node docs/design/check.js`
+- Designs: `python3 docs/design/proposal.py` (approved screens plus the 3.1 proposals), then `node docs/design/check.js`
 
 One lint warning is expected (`ObsoleteSdkInt` for `mipmap-anydpi-v26`). Don't follow its advice: the build then fails to find the icon. The reason is in `docs/PLAN.md`. Treat any other warning as new.
 

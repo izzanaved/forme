@@ -1,6 +1,6 @@
 # Forme plan
 
-Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestones 2 and 3 are done. Milestone 4 is next. Requirements live in [SPEC.md](SPEC.md).
+Status: **milestone 1 approved on 31 December 2026**, apart from the owner's phone check of the pilots. Milestones 2 and 3 are done. **Milestone 3.1 is proposed and waits for the owner's approval:** [root causes, plan and tests](plans/2027-01-02-milestone-3-1.md). Milestone 4 follows after the owner's next round of testing. Requirements live in [SPEC.md](SPEC.md).
 
 ## Decisions made
 | Topic | Decision |
@@ -140,6 +140,7 @@ Each ends with something the owner can check. A milestone is complete only when 
 | 1 | **Design and pilot approval** | Approved by the owner on 31 December 2026. Still open: the owner's phone check of both pilots in the debug app | Native pilots: geometry, timing, pause, replay, reduced motion, accessibility |
 | 2 | Programme rules and storage | Dates, phases, pause, prescriptions and logging work without finished screens | Phases and dates; pause and resume; completion and session state; totals; weights; database rules and migrations |
 | 3 | Today, Plan, checklist and guided mode | Both views share one session; partial workouts survive a restart; backdating works. The tracking choice and programme dates in Settings moved here from milestone 4, because Today depends on them | Screen tests with each screen; duplicate completion; process death; missing weight |
+| 3.1 | UAT fixes, clearer screens and speed | The criteria in [its plan](plans/2027-01-02-milestone-3-1.md) are met and the owner has finished another round of UAT | Saves during navigation; the December and January scenario; date choice; collapsed cards; saved screen pictures |
 | 4 | Progress, export and import | Calendar, totals, weight history and restore work | Changing dates with history present; invalid, damaged and newer files; export then import gives identical data |
 | 5 | Remaining animations | Every animation has references, passing checks and the owner's approval, or is listed as text only | Joint ranges and contact points for each exercise |
 | 6 | Release | Signed APK, update test, accessibility pass and airplane-mode check complete | Update from the previous version keeps every row |

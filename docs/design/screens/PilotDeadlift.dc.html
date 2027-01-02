@@ -24,7 +24,11 @@
 // Segment lengths are fractions of height (Drillis and Contini, 1966).
 const H = 300;
 const LEN = { thigh: .245 * H, shank: .246 * H, torso: .288 * H, upperArm: .186 * H, foreArm: .146 * H, grip: .05 * H, foot: .152 * H };
-const INK = { skin: '#9C8CC4', skinFar: '#C3B8DC', top: '#F2A98C', topFar: '#D98F73', legs: '#40355F', legsFar: '#75699A', shoe: '#FFFFFF', shoeFar: '#E9E4F3', line: '#2B2440', pad: '#5C5470', frame: '#A9A3B5', frameDark: '#7E778D', plate: '#3A3447', stop: '#E0703F', floor: '#D8D0E6', footplate: '#2F2A3D', contact: '#12805F', skinLine: '#6F5F9C' };
+// The approved look from milestone 1, as in the app.
+const INK = { skin: '#9C8CC4', skinFar: '#C3B8DC', arm: '#9C8CC4', armFar: '#C3B8DC', top: '#F2A98C', topFar: '#D98F73', sleeve: '#F2A98C', pelvis: '#40355F', legs: '#40355F', legsFar: '#75699A', shoe: '#FFFFFF', shoeFar: '#E9E4F3', shoeLine: '#2B2440', shoeLineFar: '#75699A', line: '#2B2440', pad: '#5C5470', frame: '#A9A3B5', frameDark: '#7E778D', plate: '#3A3447', bellFar: '#BDB8C7', stop: '#E0703F', floor: '#D8D0E6', footplate: '#2F2A3D', contact: '#12805F', skinLine: '#6F5F9C' };
+// Proposed in milestone 3.1: one abstract purple body and neutral equipment. plain leaves out the shorts and sleeves.
+// Only colours and those two shapes differ, so no joint moves.
+const ABSTRACT = { plain: true, skin: '#9580D6', skinFar: '#C4B8EA', arm: '#4C3391', armFar: '#BBADE6', top: '#9580D6', topFar: '#C4B8EA', sleeve: '#4C3391', pelvis: '#9580D6', legs: '#6B4FBD', legsFar: '#BBADE6', shoe: '#6B4FBD', shoeFar: '#BBADE6', shoeLine: '#6B4FBD', shoeLineFar: '#BBADE6', line: '#2B2440', pad: '#5E6169', frame: '#ABAEB5', frameDark: '#7F838B', plate: '#3C3F46', bellFar: '#BFC2C8', stop: '#E0703F', floor: '#D6D3DC', footplate: '#2E3137', contact: '#12805F', skinLine: '#C4B8EA' };
 
 const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI;
 const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
@@ -83,7 +87,7 @@ function leg(hip, knee, ankle, sole, toe, front, far) {
   const s = (x, y) => add(add(ankle, mul(toe, x)), mul(up, y));
   return [
     shape(chain([[hip, 13.8], [along(hip, knee, .35, front * .8), 13], [knee, 9.2], [along(knee, ankle, .3, -front * 1.8), 9], [along(knee, ankle, .65, -front * .8), 6.8], [ankle, 5.3]]), c),
-    shape(smooth([s(-10, -9), s(-12, -2), s(-7, 5), s(3, 6), s(14, 0), s(27, -4), s(34, -7.5), s(33, -11.7), s(10, -11.7), s(-8, -11.7)]), far ? INK.shoeFar : INK.shoe, { stroke: far ? INK.legsFar : INK.line, width: 1.6 }),
+    shape(smooth([s(-10, -9), s(-12, -2), s(-7, 5), s(3, 6), s(14, 0), s(27, -4), s(34, -7.5), s(33, -11.7), s(10, -11.7), s(-8, -11.7)]), far ? INK.shoeFar : INK.shoe, { stroke: far ? INK.shoeLineFar : INK.shoeLine, width: 1.6 }),
   ];
 }
 // A dumbbell seen at an angle, so both heads, the handle and the hand are visible.
@@ -95,26 +99,26 @@ function dumbbell(hand, axis, far) {
   const head = (x) => [
     shape(disc(x + BELL.half, 1), far ? INK.frame : INK.plate),
     shape(poly([at(x - BELL.half, BELL.tall), at(x + BELL.half, BELL.tall), at(x + BELL.half, -BELL.tall), at(x - BELL.half, -BELL.tall)]), far ? INK.frame : INK.plate),
-    shape(disc(x - BELL.half, 1), far ? '#BDB8C7' : INK.pad), shape(disc(x - BELL.half, .5), far ? INK.frame : INK.plate),
+    shape(disc(x - BELL.half, 1), far ? INK.bellFar : INK.pad), shape(disc(x - BELL.half, .5), far ? INK.frame : INK.plate),
   ];
-  return { back: [...head(BELL.spread), line(at(-BELL.spread, 0), at(BELL.spread - BELL.half, 0), far ? '#BDB8C7' : INK.frame, 4.5)], front: head(-BELL.spread), at };
+  return { back: [...head(BELL.spread), line(at(-BELL.spread, 0), at(BELL.spread - BELL.half, 0), far ? INK.bellFar : INK.frame, 4.5)], front: head(-BELL.spread), at };
 }
 // A closed fist around the handle, with the thumb on the forward side.
 function fist(wrist, hand, at, far) {
-  const c = far ? INK.skinFar : INK.skin;
+  const c = far ? INK.armFar : INK.arm;
   const parts = [shape(chain([[wrist, 4], [at(0, 2.5), 5], [at(0, -1.5), BELL.fist]]), c)];
   if (!far) parts.push(line(at(3.6, 4.5), at(4.4, -3.2), INK.skinLine, 1.1), line(at(-2.2, -5.6), at(-2.2, -2.4), INK.skinLine, .9), line(at(.8, -5.8), at(.8, -2.6), INK.skinLine, .9));
   return parts;
 }
 function arm(shoulder, elbow, wrist, far, open) {
-  const c = far ? INK.skinFar : INK.skin, end = add(wrist, mul(sub(wrist, elbow), 11 / len(sub(wrist, elbow))));
+  const c = far ? INK.armFar : INK.arm, end = add(wrist, mul(sub(wrist, elbow), 11 / len(sub(wrist, elbow))));
   return [
     shape(chain([[shoulder, 8], [along(shoulder, elbow, .4, 0), 7.6], [elbow, 6.1], [along(elbow, wrist, .3, 0), 6.1], [wrist, 4]]), c),
     ...(open ? [] : [shape(chain([[wrist, 4], [end, 5.4]]), c)]),
   ];
 }
 const line = (a, b, colour, width) => shape('M' + pt(a) + 'L' + pt(b), 'none', { stroke: colour, width });
-const sleeve = (s, e, far) => shape(chain([[s, 9.4], [along(s, e, .3, 0), 9]]), far ? INK.topFar : INK.top);
+const sleeve = (s, e, far) => INK.plain ? [] : shape(chain([[s, 9.4], [along(s, e, .3, 0), 9]]), far ? INK.topFar : INK.sleeve);
 // flat: the back is pressed against a pad, so its outline is straight.
 function trunk(hip, shoulder, headDir, front, flat) {
   const f = (rows) => rows.map(([t, fr, b]) => [t, fr, flat ? 16.5 : b]).map(([t, fr, bk]) => front > 0 ? [t, fr, bk] : [t, bk, fr]);
@@ -126,7 +130,7 @@ function trunk(hip, shoulder, headDir, front, flat) {
       shape(oval(add(head, side), h, 18.5, 14.8), INK.skin),
     ],
     body: [shape(limb(hip, shoulder, f([[-.03, 13, 16.5], [.14, 13.5, 16.5], [.38, 13.5, 12], [.68, 16.5, 14.5], [.93, 13, 13]]), 13, 9), INK.top)],
-    pelvis: [shape(limb(hip, add(hip, mul(u, 18)), f([[-.2, 13, 16.5], [.4, 13.6, 17], [.95, 13.6, 16]]), 13, 2), INK.legs)],
+    pelvis: INK.plain ? [] : [shape(limb(hip, add(hip, mul(u, 18)), f([[-.2, 13, 16.5], [.4, 13.6, 17], [.95, 13.6, 16]]), 13, 2), INK.pelvis)],
   };
 }
 
@@ -162,8 +166,8 @@ function deadlift(p) {
       shape(bar([-105, -1.5], [130, -1.5], 3), INK.floor),
       ...farBell.back, ...arm(off(shoulder), off(elbow), off(wrist), true, true), ...fist(off(wrist), off(hand), farBell.at, true), ...farBell.front,
       ...leg(off(hip), off(knee), off(ankle), [0, -1], [1, 0], -1, true),
-      ...b.head, ...leg(hip, knee, ankle, [0, -1], [1, 0], -1, false), ...b.pelvis, ...b.body,
-      ...near.back, ...arm(shoulder, elbow, wrist, false, true), ...fist(wrist, hand, near.at, false), sleeve(shoulder, elbow, false), ...near.front,
+      ...b.head, ...(INK.plain ? [...b.body, ...leg(hip, knee, ankle, [0, -1], [1, 0], -1, false)] : [...leg(hip, knee, ankle, [0, -1], [1, 0], -1, false), ...b.pelvis, ...b.body]),
+      ...near.back, ...arm(shoulder, elbow, wrist, false, true), ...fist(wrist, hand, near.at, false), ...[sleeve(shoulder, elbow, false)].flat(), ...near.front,
       line([-9, .4], [33, .4], INK.contact, 2.6),
     ],
   };
@@ -217,7 +221,7 @@ function legPress(p) {
       line(pad(-6, 17.6), pad(92, 17.6), INK.contact, 2.6),
       line(add(face, mul(toe, -9)), add(face, mul(toe, 33)), INK.contact, 2.6),
       shape(bar(st(2, -22), handle, 5), INK.frame),
-      ...arm(shoulder, elbow, wristAim, false), sleeve(shoulder, elbow, false),
+      ...arm(shoulder, elbow, wristAim, false), ...[sleeve(shoulder, elbow, false)].flat(),
     ],
   };
 }

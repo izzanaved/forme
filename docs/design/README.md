@@ -2,6 +2,8 @@
 
 Status: **approved by the owner on 31 December 2026**: the Soft daylight screens, the calendar, the illustration style and both animation pilots. Build the app screens from these. All dates and numbers shown are invented.
 
+**Milestone 3.1 proposals, not yet approved:** the files starting with `New`, built by `proposal.py`. They cover Today, collapsed workout cards, date choice, Plan, Settings, guided mode and both pilots in a plain purple figure. The app keeps the approved look until the owner says yes.
+
 ## Decision
 31 December 2026: the owner chose **Soft daylight**, with the larger type of the second proposal (Colour block) in guided workouts. The Colour block screens are only in the git history now.
 

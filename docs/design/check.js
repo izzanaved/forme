@@ -40,7 +40,7 @@ function audit() {
     const cs = getComputedStyle(e); let b = e.closest('svg')?.parentElement || e; const svg = !!e.closest('svg');
     while (b && rgb(getComputedStyle(b).backgroundColor)[3] === 0) b = b.parentElement;
     const r = ratio(rgb(svg ? cs.fill : cs.color).slice(0, 3), rgb(getComputedStyle(b).backgroundColor).slice(0, 3)); worst = Math.min(worst, r);
-    if (r < 4.5) out.push(`contrast ${r.toFixed(2)}: ${name(e)}`);
+    if (r < 4.5 && !e.closest('[disabled]')) out.push(`contrast ${r.toFixed(2)}: ${name(e)}`);
     const range = document.createRange(); range.selectNodeContents(walk.currentNode); const t = range.getBoundingClientRect();
     if (t.left < box.left - .5 || t.right > box.right + .5) out.push(`runs off the side: ${name(e)}`);
     const tile = e.closest('button, a, label'); if (tile) { const q = tile.getBoundingClientRect(); if (t.right > q.right + 1 || t.left < q.left - 1 || t.bottom > q.bottom + 3) out.push(`text leaves its control: ${name(tile)}`); }

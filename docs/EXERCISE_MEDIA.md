@@ -34,6 +34,8 @@ Before an animation enters the app it needs reliable references, passing geometr
 | Cool-down | All | not started | | | | |
 
 ## Pilot notes
+**Proposed on 2 January 2027, needs approval:** both pilots as one plain purple figure without clothing, with different purples for near and far limbs. Joints, path, timing and contact points are the same, and all geometry checks pass. The app keeps the approved look until then.
+
 The approved drawings are in [`media-review/pilots`](../media-review/pilots). Since milestone 3 the app shows the native copies in guided mode. The debug app also lists them behind the "Forme pilots" icon.
 
 **Leg press, 45-degree sled.** The owner confirmed this is the gym's machine. Knees go from 17 to 85 degrees of bend and never lock. Green lines mark what stays in contact: back and hips on the pad, heel to toe on the plate. The orange block is the safety stop, just below the lowest position.
