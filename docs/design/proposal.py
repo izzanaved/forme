@@ -51,7 +51,7 @@ def weekhead(n): return f'<div style="flex: none; display: flex; flex-wrap: wrap
 M = f'{MAIN}; padding: 14px 20px 10px; gap: 10px'
 
 def scrolling(head, body, large):
-    return f'<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">{head}{body.replace("flex: 1; min-height: 0; overflow-y: auto; ", "flex: none; ")}</div>'
+    return f'<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column">{head}{body.replace("flex: 1; min-height: 0; overflow-y: auto; ", "flex: none; ")}</div>'
 
 def newtoday(file='NewToday.dc.html', **k):
     page(file, 'Today', scrolling(top('Today', 'Strength building, week 2 of 4'), f'<main style="{M}">{nextcard(large=k.get("scale") == 2)}{weekhead(1)}{donecard("Chest, biceps and triceps", "Monday", "9 of 9 exercises")}{row("Back and shoulders", "Day 3")}</main>', k) + action(primary('Start Day 2', 'Checklist.dc.html'), False) + nav('today'), **k)
@@ -78,10 +78,11 @@ def dates(file='NewDates.dc.html', **k):
 def months(file='NewMonths.dc.html', **k):
     names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; large = k.get('scale') == 2
     def m(i, n):
-        on, now = i == 9, i == 9
+        on = i == 9
+        if i > 9: return f'<button type="button" disabled style="min-height: 52px; border: 0; border-radius: 16px; background: none; color: #8F869E; font-size: 16px; font-weight: 500">{n}</button>'
         return f'<a href="NewDates.dc.html" {"aria-current=" + chr(34) + "date" + chr(34) if on else ""} style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; text-decoration: none; font-weight: {700 if on else 500}; background: {DEEP if on else "#F4F0F8"}; color: {"#FFFFFF" if on else INK}">{n}</a>'
     def y(n): return f'<a href="#" {"aria-current=" + chr(34) + "true" + chr(34) if n == 2026 else ""} style="flex: none; display: flex; align-items: center; justify-content: center; min-width: 76px; min-height: 48px; box-sizing: border-box; border-radius: 24px; text-decoration: none; font-weight: 600; border: 2px solid {DEEP if n == 2026 else LINE}; background: {LAV if n == 2026 else "#FFFFFF"}; color: {INK}">{n}</a>'
-    sheet(file, 'Choose a month', f"""<h2 style="{H2}; padding: 10px 8px 12px; font-size: 20px">Choose a month</h2><div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 14px">{''.join(y(n) for n in (2024, 2025, 2026, 2027))}</div><div style="display: grid; grid-template-columns: repeat({3 if large else 4}, minmax(0, 1fr)); gap: 8px; padding: 0 8px 14px">{''.join(m(i, n) for i, n in enumerate(names))}</div><div style="padding: 0 8px">{outline('Back to dates', 'NewDates.dc.html')}</div>""", **k)
+    sheet(file, 'Choose a month', f"""<h2 style="{H2}; padding: 10px 8px 12px; font-size: 20px">Choose a month</h2><div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 14px">{''.join(y(n) for n in (2024, 2025, 2026))}</div><div style="display: grid; grid-template-columns: repeat({3 if large else 4}, minmax(0, 1fr)); gap: 8px; padding: 0 8px 14px">{''.join(m(i, n) for i, n in enumerate(names))}</div><div style="padding: 0 8px">{outline('Back to dates', 'NewDates.dc.html')}</div>""", **k)
 
 def phase(name, kind, label, dates_, body='', last=False):
     now = kind == 'Current'
