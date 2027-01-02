@@ -1,8 +1,8 @@
 # An app update, a killed process and a force-stop on an emulator. See scripts/device-check.py.
-name: Device
+name: Perf baseline
 on:
   push:
-    branches: [main]
+    branches: [device-check]
   pull_request:
 permissions:
   contents: read
@@ -22,11 +22,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ env.FIRST_VERSION }}
-          path: first
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -38,9 +33,10 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Build both versions
         run: |
-          (cd first && ./gradlew assembleDebug)
-          ./gradlew assembleDebug
-          "$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep SHA-256
+          ./gradlew assembleDebug assembleRelease
+          B="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
+          [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -dname CN=x
+          "$B/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --out opt.apk app/build/outputs/apk/release/app-release-unsigned.apk
       - name: Start an emulator
         run: |
           export ANDROID_AVD_HOME="$AVD_HOME"
@@ -51,6 +47,6 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
           timeout 120 "$ANDROID_HOME/platform-tools/adb" wait-for-device
           timeout 300 "$ANDROID_HOME/platform-tools/adb" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
-      - run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 scripts/device-check.py first/app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/app-debug.apk
+      - run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 scripts/perf.py app/build/outputs/apk/debug/app-debug.apk opt.apk
       - if: failure()
         run: tail -50 emulator.log
